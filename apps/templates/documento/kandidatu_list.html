@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{title}}</h3>
+
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'page_kandidatu' %}">Kandidatu List</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h4 class="card-title">{{title}}</h4>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table id="basic-datatables" class="display table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th class="py-1" width="5%">No</th>
+                                <th class="py-1">Naran</th>
+                                <th class="py-1">Sexu</th>
+                                <th class="py-1">Idade</th>
+                                <th class="py-1">Enderesu</th>
+                                <th class="py-1">Munisipiu</th>
+                                <th class="py-1">#</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td class="py-1">{{forloop.counter}}</td>
+                                <td class="py-1"><a href="{% url 'detallu_kandidatu' i.hashed %}">{{i.name}}</a></td>
+                                <td class="py-1">{{i.sex}}</td>
+                                <td class="py-1">{{i.idade}}</td>
+                                <td class="py-1">{{i.adress}}</td>
+                                <td class="py-1">{{i.mun.naran}}</td>
+                                <td class="py-1">
+                                    <div class="d-flex">
+                                        <a href="{% url 'selesaun_dokumentos_list' i.hashed %}"
+                                            class="btn btn-sm btn-primary"><i class="fa fa-edit"></i> Verika
+                                            Documento</a>
+
+                                        {% if i.is_complet_doc %}
+                                        <a href="{% url 'selesaun_dokumentos_list' i.hashed %}"
+                                            class="btn btn-sm btn-secondary mx-2"><i class="fa fa-bell"></i>
+                                            Interview</a>
+                                        <span class="px-2 badge bg-warning"><i class="fa fa-file-pdf"></i> Documentos
+                                            Kompletu</span>
+                                        {% else %}
+                                        <span class="px-2 badge bg-danger"><i class="fa fa-file-pdf"></i> Documentos
+                                            Sedauk Kompletu</span>
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

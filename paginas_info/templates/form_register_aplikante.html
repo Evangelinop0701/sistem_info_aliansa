@@ -1,0 +1,417 @@
+{% extends 'front_end/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Karta Prinsipal -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-file-alt me-2"></i>{{ title }}
+                        </h4>
+                        {% if apk.is_active %}
+                        <span class="badge bg-success px-3 py-2">
+                            <i class="fas fa-check-circle me-1"></i> Ativu
+                        </span>
+                        {% else %}
+                        <span class="badge bg-danger px-3 py-2">
+                            <i class="fas fa-times-circle me-1"></i> Taka
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    {% if apk_global.is_active %}
+                    <!-- Informasaun Aplikasaun -->
+                    <div class="row mb-4">
+                        <!-- Naran Aplikasaun -->
+                        <div class="col-md-12">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <h3 class="text-center text-primary">
+                                        <i class="fas fa-tag me-2"></i>{{ apk.name }}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Loke & Taka Aplikasaun -->
+                        <div class="col-md-6">
+                            <div class="card bg-success text-white h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar-alt display-4 mb-2"></i>
+                                    <h5 class="mb-1">Data Loke Aplikasaun</h5>
+                                    <h3 class="mb-0">{{ apk.data_loke|date:"d/m/Y" }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card bg-danger text-white h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar-times display-4 mb-2"></i>
+                                    <h5 class="mb-1">Data Taka Aplikasaun</h5>
+                                    <h3 class="mb-0">{{ apk.data_taka|date:"d/m/Y" }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estatístika -->
+                        <div class="col-md-12 mt-3">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card bg-info text-white">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-list-ul display-6 mb-1"></i>
+                                            <h6>Kriteria</h6>
+                                            <h4>{{ apk.kriteria.count }}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card bg-warning text-white">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-file-pdf display-6 mb-1"></i>
+                                            <h6>Dokumentu Presiza</h6>
+                                            <h4>{{ apk.doc.count }}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card bg-secondary text-white">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-question-circle display-6 mb-1"></i>
+                                            <h6>Perguntas</h6>
+                                            <h4>{{ apk.perguntas.count }}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Descrisaun Aplikasaun -->
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-info-circle me-2"></i>Informasaun Kriteria & Benefísiu
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="p-3">
+                                        {{ apk.dsc|safe }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kriteria Sira -->
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-tree me-2"></i>Kriteria Aplikasaun
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        {% for kriteria in apk.kriteria.all %}
+                                        <div class="col-md-4 mb-2">
+                                            <div class="border rounded p-2">
+                                                <i class="fas fa-circle text-primary me-1" style="font-size: 10px;"></i>
+                                                {{ kriteria.name }}
+                                            </div>
+                                        </div>
+                                        {% empty %}
+                                        <div class="col-12 text-center text-muted">
+                                            <i class="fas fa-info-circle me-1"></i>La iha kriteria
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dokumentu Presiza -->
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-file-upload me-2"></i>Dokumentu Presiza
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        {% for doc in apk.doc.all %}
+                                        <div class="col-md-4 mb-2">
+                                            <div class="border rounded p-2">
+                                                <i
+                                                    class="fas fa-file-{{ doc.tipo|default:'alt' }} text-danger me-1"></i>
+                                                {{ doc.name }}
+                                            </div>
+                                        </div>
+                                        {% empty %}
+                                        <div class="col-12 text-center text-muted">
+                                            <i class="fas fa-info-circle me-1"></i>La iha dokumentu presiza
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perguntas -->
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-question-circle me-2"></i>Perguntas
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="accordion" id="perguntasAccordion">
+                                        {% for pergunta in apk.perguntas.all %}
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button
+                                                    class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                                                    type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#collapse{{ forloop.counter }}">
+                                                    <i class="fas fa-question me-2 text-primary"></i>
+                                                    {{ pergunta.perguntas }}
+                                                </button>
+                                            </h2>
+                                            <div id="collapse{{ forloop.counter }}"
+                                                class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                                                data-bs-parent="#perguntasAccordion">
+                                                <div class="accordion-body">
+                                                    <strong>Tipo Resposta:</strong> {{ pergunta.get_tipo_display }}
+                                                    {% if pergunta.opcoes %}
+                                                    <br><strong>Opções:</strong> {{ pergunta.opcoes }}
+                                                    {% endif %}
+                                                    {% if pergunta.obrigatorio %}
+                                                    <br><span class="badge bg-danger">Obrigatório</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% empty %}
+                                        <div class="text-center text-muted p-3">
+                                            <i class="fas fa-info-circle me-1"></i>La iha perguntas
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Botao Aplikasaun -->
+                    <div class="row mt-4 m-4" id="formulario">
+                        <div class="card" style="border: 1px solid rgb(202, 202, 233);">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    Registu ita boot nia identidade hodi Aplika ba Aplikasaun Refere!
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                {% if apk_global.is_active %}
+                                <form action="" method="POST" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    {% crispy form %}
+                                </form>
+                                {% else %}
+                                <div class="text-center">
+                                    <h3 class="text-danger">Aplikasaun Taka Hela!</h3>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer bg-light text-muted text-center">
+                    <small>
+                        <i class="fas fa-clock me-1"></i>
+
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    $(document).ready(function () {
+        // Verifica se aplikasaun ativu
+        const isActive = {{ apk.is_active| yesno: "true,false"
+    }};
+
+    // Countdown timer ba data taka (se aplikasaun ativu)
+    if (isActive) {
+        const dataTaka = new Date("{{ apk.data_taka|date:'Y-m-d' }}").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = dataTaka - now;
+
+            if (distance < 0) {
+                clearInterval(interval);
+                location.reload();
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Atualiza elemento countdown se iha
+            $('#countdown').html(`
+                    <span class="badge bg-info">
+                        <i class="fas fa-clock me-1"></i>
+                        ${days}d ${hours}h ${minutes}m ${seconds}s
+                    </span>
+                `);
+        }
+
+        // Atualiza kada segundo
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+    }
+
+    // Animasaun ba cards
+    $('.card').hover(
+        function () {
+            $(this).css('transform', 'scale(1.02)');
+            $(this).css('transition', 'all 0.3s');
+        },
+        function () {
+            $(this).css('transform', 'scale(1)');
+        }
+    );
+    });
+</script>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: all 0.3s;
+    }
+
+    .card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+        border-radius: 15px 15px 0 0;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        border-radius: 20px;
+    }
+
+    .display-6 {
+        font-size: 2.5rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #e7f1ff;
+        color: #0d6efd;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+        border-color: rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 40px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:disabled {
+        background: linear-gradient(135deg, #868e96 0%, #495057 100%);
+        opacity: 0.7;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 500;
+    }
+
+    .btn-outline-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .bg-info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    }
+
+    .bg-success {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+    }
+
+    .bg-danger {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+    }
+
+    .bg-warning {
+        background: linear-gradient(135deg, #f6d365 0%, #fda085 100%) !important;
+    }
+
+    .bg-secondary {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%) !important;
+    }
+
+    .text-white {
+        color: #fff !important;
+    }
+
+    @media (max-width: 768px) {
+        .display-6 {
+            font-size: 1.8rem;
+        }
+
+        .btn-primary,
+        .btn-outline-secondary {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+        }
+    }
+</style>
+{% endblock %}

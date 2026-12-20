@@ -1,0 +1,812 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block style %}
+<style>
+    /* 1. Container boot ida ne'ebé bele adapta ba ekrân */
+    .chart-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    /* 2. Container ba canvas */
+    .chart-container {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        /* Altura fíxu, maibé bele muda */
+        max-height: 500px;
+    }
+
+    /* 3. Canvas tenke preenche container */
+    .chart-container canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* 4. Responsividade ba ekrân ki'ik (telefone) */
+    @media (max-width: 768px) {
+        .chart-container {
+            height: 300px;
+            /* Altura menus ba telefone */
+        }
+
+        .chart-wrapper {
+            padding: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .chart-container {
+            height: 250px;
+            /* Altura menus liu ba telefone ki'ik */
+        }
+    }
+</style>
+
+<style>
+    /* Container boot ho efeitu shadow */
+    .chart-wrapper {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        margin: 20px auto;
+        max-width: 1200px;
+        transition: all 0.3s ease;
+    }
+
+    .chart-wrapper:hover {
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Container chart */
+    .chart-container {
+        position: relative;
+        width: 100%;
+        height: 450px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .chart-wrapper {
+            padding: 15px;
+            margin: 10px;
+        }
+
+        .chart-container {
+            height: 300px;
+            padding: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .chart-wrapper {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .chart-container {
+            height: 250px;
+            padding: 5px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="page-inner">
+        <!-- Header -->
+        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2">
+            <div>
+                <h3 class="fw-bold">
+                    <i class="fas fa-tachometer-alt me-2 text-primary"></i>Dashboard
+                </h3>
+            </div>
+        </div>
+        <hr>
+
+        <div class="row g-3">
+            <!-- Card 1: Informasaun Aplikasaun -->
+
+            {% if kandidatu.is_ofisial_member %}
+
+
+            <div class="col-sm-6">
+                <div class="card shadow-lg border-0 h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 12px 20px;">
+                        <h6 class="mb-0 text-white">
+                            <i class="fas fa-info-circle me-2"></i> Atividades
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-body p-3">
+                            <div class="list-group list-group-flush">
+                                {% for i in atv %}
+                                <div
+                                    class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                    <div>
+                                        <i class="fas fa-user me-2 text-primary"></i>
+                                        <span class="fw-medium">{{i.naran_atividade}}</span>
+                                    </div>
+                                    <span class="badge bg-success rounded-pill px-3">
+                                        <i class="fas fa-times-circle me-1"></i> {{i.data_atividade|date:"d/m/Y"}}
+                                    </span>
+                                    <span class="badge bg-success rounded-pill px-3">
+                                        <i class="fas fa-times-circle me-1"></i> {{i.fasilitador.kandidatu_id.name}}
+                                    </span>
+                                </div>
+
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            {% else %}
+            <div class="col-sm-6">
+                <div class="card shadow-lg border-0 h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 12px 20px;">
+                        <h6 class="mb-0 text-white">
+                            <i class="fas fa-info-circle me-2"></i> Informasaun Aplikasaun
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-2 align-items-center">
+                            <!-- Data Loke -->
+                            <div class="col-4">
+                                <div class="text-center p-2" style="background: #f8f9fa; border-radius: 8px;">
+                                    <small class="text-muted d-block">Loke</small>
+                                    <strong class="small">{{ apk.data_loke|date:"d/m/Y" }}</strong>
+                                </div>
+                            </div>
+                            <!-- Data Taka -->
+                            <div class="col-4">
+                                <div class="text-center p-2" style="background: #f8f9fa; border-radius: 8px;">
+                                    <small class="text-muted d-block">Taka</small>
+                                    <strong class="small">{{ apk.data_taka|date:"d/m/Y" }}</strong>
+                                </div>
+                            </div>
+                            <!-- Status -->
+                            <div class="col-4">
+                                <div class="text-center p-2" style="background: #f8f9fa; border-radius: 8px;">
+                                    <small class="text-muted d-block">Status</small>
+                                    {% if apk.is_active %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle"></i> Ativo
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle"></i> Taka
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <!-- Botão -->
+                            <div class="col-12 mt-2">
+                                <a href="{% url 'add_applay_apk' data.hashed %}"
+                                    class="btn btn-primary w-100 rounded-pill py-1 fw-bold btn-sm">
+                                    <i class="fas fa-paper-plane me-1"></i> Aplika Agora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+
+
+            <!-- Card 2: Informasaun Kandidatu -->
+            <div class="col-sm-6">
+                <div class="card shadow-lg border-0 h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 12px 20px;">
+                        <h6 class="mb-0 text-white">
+                            <i class="fas fa-user me-2"></i> Informasaun Kandidatu
+                        </h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="list-group list-group-flush">
+                            <!-- Status items -->
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                <div>
+                                    <i class="fas fa-user me-2 text-primary"></i>
+                                    <span class="fw-medium">Aplikantes Ativo</span>
+                                </div>
+                                <span
+                                    class="badge {% if data.is_active %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                    {% if data.is_active %}
+                                    <i class="fas fa-check-circle me-1"></i> Ativu
+                                    {% else %}
+                                    <i class="fas fa-times-circle me-1"></i> La Ativu
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                <div>
+                                    <i class="fas fa-file-alt me-2 text-info"></i>
+                                    <span class="fw-medium">Documentos Kompletu</span>
+                                </div>
+                                <span
+                                    class="badge {% if data.is_complet_doc %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                    {% if data.is_complet_doc %}
+                                    <i class="fas fa-check-circle me-1"></i> Kompletu
+                                    {% else %}
+                                    <i class="fas fa-times-circle me-1"></i> La Kompletu
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                <div>
+                                    <i class="fas fa-handshake me-2 text-warning"></i>
+                                    <span class="fw-medium">Entrevista</span>
+                                </div>
+                                <span
+                                    class="badge {% if data.is_intrevista %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                    {% if data.is_intrevista %}
+                                    <i class="fas fa-check-circle me-1"></i> Kompletu
+                                    {% else %}
+                                    <i class="fas fa-times-circle me-1"></i> La Kompletu
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                <div>
+                                    <i class="fas fa-graduation-cap me-2 text-success"></i>
+                                    <span class="fw-medium">Treinamentu Kompletu</span>
+                                </div>
+                                <span
+                                    class="badge {% if data.is_completed_modul %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                    {% if data.is_completed_modul %}
+                                    <i class="fas fa-check-circle me-1"></i> Kompletu
+                                    {% else %}
+                                    <i class="fas fa-times-circle me-1"></i> La Kompletu
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                <div>
+                                    <i class="fas fa-id-card me-2 text-primary"></i>
+                                    <span class="fw-medium">Membro Ofisial</span>
+                                </div>
+                                <span
+                                    class="badge {% if data.is_ofisial_member %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                    {% if data.is_ofisial_member %}
+                                    <i class="fas fa-check-circle me-1"></i> Ofisial
+                                    {% else %}
+                                    <i class="fas fa-times-circle me-1"></i> La Ofisial
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if kandidatu.is_ofisial_member %}
+            <div class="col-sm-6">
+                <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 12px 20px;">
+                        <h6 class="mb-0 text-white">
+                            <i class="fas fa-line-chart me-2"></i> Progresu Atividade <span
+                                class="badge bg-light text-dark fw-bold">{{ year.periodo }}</span>
+                        </h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="chart-container" style="min-height: 375px">
+                            <canvas id="myLineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 12px 20px;">
+                        <h6 class="mb-0 text-white">
+                            <i class="fas fa-line-chart me-2"></i> Progresu Atividade Kada Trimestre & no Fulan <span
+                                class="badge bg-light text-dark fw-bold">{{ year.periodo }}</span>
+                        </h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="chart-container" style="min-height: 375px">
+                            <canvas id="total_atividade_line_chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Card 3: Kompleta Documentos -->
+            <div class="col-12">
+                <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card-header"
+                        style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 12px 20px;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 text-white">
+                                <i class="fas fa-file-pdf me-2"></i> Kompleta Documentos
+                                <span class="badge bg-light text-dark ms-2">{{ doc|length }}</span>
+                            </h6>
+                            {% if not kandidatu.is_ofisial_member %}
+                            <a href="{% url 'add_selesaun_dokumentos' data.hashed %}"
+                                class="btn btn-sm btn-light text-primary">
+                                <i class="fas fa-plus-circle me-1"></i> Add Dokumentu
+                            </a>
+                            {% else %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-check-circle me-1"></i> Membro Ofisial
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered align-middle mb-0" style="font-size: 13px;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="5%" class="text-center">#</th>
+                                        <th>Naran Dokumento</th>
+                                        <th>File</th>
+                                        <th width="10%" class="text-center">Aksaun</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in doc %}
+                                    <tr>
+                                        <td class="text-center fw-bold">{{ forloop.counter }}</td>
+                                        <td>
+                                            <i class="fas fa-file-pdf text-danger me-2"></i>
+                                            {{ i.document.name }}
+                                        </td>
+                                        <td>
+                                            {% if i.dokumen_file %}
+                                            <a href="{{ i.dokumen_file.url }}"
+                                                download="{{ i.dokumen_file.name|cut:'documentos/' }}"
+                                                class="text-decoration-none">
+                                                <i class="fas fa-download me-1"></i>
+                                                {{ i.dokumen_file.name|cut:'documentos/'|truncatechars:30 }}
+                                            </a>
+                                            {% if i.is_active %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle"></i> Verifikadu
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-times-circle"></i> La Verifikadu
+                                            </span>
+                                            {% endif %}
+                                            {% else %}
+                                            <span class="text-muted">
+                                                <i class="fas fa-file-times"></i> La iha dokumentu
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-center">
+                                            {% if not i.is_active %}
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{% url 'edit_selesaun_dokumentos' i.hashed %}"
+                                                    class="btn btn-outline-primary" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+
+                                                <a href="{% url 'delete_selesaun_dokumentos' i.hashed %}"
+                                                    class="btn btn-outline-danger" title="Hamos"
+                                                    onclick="return confirm('Tebes ita hakarak hamos dokumentu ida ne\'e?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </div>
+                                            {% else %}
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-lock"></i> Documentu Verifiksaun ona
+                                            </span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4">
+                                            <i class="fas fa-inbox fa-3x text-muted d-block mb-2"></i>
+                                            <p class="text-muted mb-0">La iha dokumentu</p>
+                                            <a href="{% url 'add_selesaun_dokumentos' data.hashed %}"
+                                                class="btn btn-primary btn-sm mt-2">
+                                                <i class="fas fa-plus-circle"></i> Add Dokumentu
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    // Dados hanesan
+    const labels = ['Janeiru', 'Fevereiru', 'Marsu', 'Abril', 'Maiu'];
+    const valores = [65, 59, 80, 81, 56];
+
+    // 1. Line Chart
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Trend',
+                data: valores,
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0,0,255,0.1)',
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { title: { display: true, text: '📈 Line Chart' } }
+        }
+    });
+
+    // 2. Bar Chart
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Kompara',
+                data: valores,
+                backgroundColor: ['red', 'green', 'blue', 'orange', 'purple'],
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { title: { display: true, text: '📊 Bar Chart' } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // 3. Pie Chart
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: valores,
+                backgroundColor: ['red', 'green', 'blue', 'orange', 'purple'],
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { title: { display: true, text: '🥧 Pie Chart' } }
+        }
+    });
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '{% url "chart_data_progres" %}',
+            method: 'GET',
+            success: function (data) {
+                const ctx = document.getElementById('myLineChart').getContext('2d');
+
+                // Destruir chart antigu se iha (prevene duplikasaun)
+                if (window.myChart) {
+                    window.myChart.destroy();
+                }
+
+                window.myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Total Partisipante {{ year.periodo }}',
+                            data: data.values,
+                            backgroundColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                            borderColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                            borderWidth: 0,
+                            borderRadius: 5,  // Kanto redondus
+                        }]
+                    },
+                    options: {
+                        responsive: true,        // Responsivu
+                        maintainAspectRatio: false, // IMPORTANTE: permite muda altura
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Partisipante Kada Fulan {{ year.periodo }}',
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                }
+                            },
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 14
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    maxRotation: 45,  // Rotasiona label sira se naran naruk
+                                    autoSkip: true    // Skip label sira se barak
+                                }
+                            }
+                        },
+                        // Halo chart adapta ho mudansa tamañu ekrân
+                        onResize: function (chart, size) {
+                            // Kódigu opsionál atu halo buat ruma bainhira chart muda
+                            console.log('Chart resize to:', size);
+                        }
+                    }
+                });
+            },
+            error: function (xhr, status, error) {
+                alert('Erro baa karga dadus! ' + error);
+                console.log(xhr.responseText);
+            }
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '{% url "total_atividade_trimestre" %}',
+            method: 'GET',
+            success: function (data) {
+                const ctx = document.getElementById('total_atividade_line_chart').getContext('2d');
+
+                // Destruir chart antigu se iha
+                if (window.lineChart) {
+                    window.lineChart.destroy();
+                }
+
+                // ====== 1. KRIA GRADIENTE BA BACKGROUND ======
+                const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, 'rgba(0, 115, 183, 0.3)');
+                gradient.addColorStop(0.5, 'rgba(0, 192, 239, 0.15)');
+                gradient.addColorStop(1, 'rgba(0, 115, 183, 0.02)');
+
+                // ====== 2. KRIA GRADIENTE BA POINT (BULET) ======
+                const pointGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+                pointGradient.addColorStop(0, '#0073b7');
+                pointGradient.addColorStop(0.5, '#00c0ef');
+                pointGradient.addColorStop(1, '#ffffff');
+
+                // ====== 3. PALETA KOLOR FURAK ======
+                const colors = [
+                    { bg: 'rgba(0, 115, 183, 0.2)', border: '#0073b7', point: '#0073b7' },
+                    { bg: 'rgba(0, 192, 239, 0.2)', border: '#00c0ef', point: '#00c0ef' },
+                    { bg: 'rgba(0, 166, 90, 0.2)', border: '#00a65a', point: '#00a65a' },
+                    { bg: 'rgba(243, 156, 18, 0.2)', border: '#f39c12', point: '#f39c12' },
+                    { bg: 'rgba(245, 105, 84, 0.2)', border: '#f56954', point: '#f56954' },
+                    { bg: 'rgba(96, 92, 168, 0.2)', border: '#605ca8', point: '#605ca8' },
+                    { bg: 'rgba(216, 27, 96, 0.2)', border: '#d81b60', point: '#d81b60' },
+                    { bg: 'rgba(255, 152, 0, 0.2)', border: '#ff9800', point: '#ff9800' },
+                    { bg: 'rgba(76, 175, 80, 0.2)', border: '#4caf50', point: '#4caf50' },
+                    { bg: 'rgba(33, 150, 243, 0.2)', border: '#2196f3', point: '#2196f3' },
+                ];
+
+                window.lineChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Total Partisipante {{ year.periodo }}',
+                            data: data.values,
+
+                            // ====== BACKGROUND HO GRADIENTE ======
+                            backgroundColor: gradient,
+
+                            // ====== LINE HO GRADIENTE ======
+                            borderColor: '#0073b7',
+                            borderWidth: 3,
+                            tension: 0.4,  // Linha suave
+
+                            // ====== POINT (BULET) SIRA ======
+                            pointBackgroundColor: colors.map(c => c.point),
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: '#ffffff',
+                            pointHoverBorderColor: '#0073b7',
+                            pointHoverBorderWidth: 4,
+
+                            // ====== FILL AREA ======
+                            fill: true,
+
+                            // ====== ANIMASAUN ======
+                            animation: {
+                                duration: 2000,
+                                easing: 'easeInOutQuart'
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        // ====== ANIMASAUN GLOBAL ======
+                        animation: {
+                            duration: 2000,
+                            easing: 'easeInOutQuart'
+                        },
+
+                        plugins: {
+                            // ====== TITLE ======
+                            title: {
+                                display: true,
+                                text: '📊 Partisipante Trimestre kada Fulan',
+                                font: {
+                                    size: 20,
+                                    weight: 'bold',
+                                    family: 'Arial, sans-serif'
+                                },
+                                color: '#2c3e50',
+                                padding: {
+                                    top: 10,
+                                    bottom: 20
+                                }
+                            },
+
+                            // ====== LEGEND ======
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#34495e',
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+
+                            // ====== TOOLTIP ======
+                            tooltip: {
+                                backgroundColor: 'rgba(44, 62, 80, 0.9)',
+                                titleFont: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                bodyFont: {
+                                    size: 13
+                                },
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: true,
+                                borderColor: '#0073b7',
+                                borderWidth: 2,
+                                callbacks: {
+                                    label: function (context) {
+                                        let label = context.dataset.label || '';
+                                        let value = context.parsed.y;
+                                        return label + ': ' + value.toLocaleString() + ' partisipante';
+                                    }
+                                }
+                            }
+                        },
+
+                        // ====== SCALES ======
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)',
+                                    drawBorder: true,
+                                    borderColor: 'rgba(0, 0, 0, 0.1)',
+                                    borderDash: [5, 5],
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Total Partisipante {{ year.periodo }}',
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#2c3e50'
+                                },
+                                ticks: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#34495e',
+                                    stepSize: 10,  // Intervalo
+                                    callback: function (value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Periodu (Trimestre-Fulan) {{ year.periodo }}',
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#2c3e50'
+                                },
+                                ticks: {
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    color: '#34495e',
+                                    maxRotation: 45,
+                                    autoSkip: true,
+                                    maxTicksLimit: 20
+                                }
+                            }
+                        },
+
+                        // ====== INTERAKSAUN ======
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+
+                        // ====== EVENTU RESIZE ======
+                        onResize: function (chart, size) {
+                            console.log('Chart resize to:', size);
+                        }
+                    }
+                });
+            },
+            error: function (xhr, status, error) {
+                alert('Erro baa karga dadus! ' + error);
+                console.log(xhr.responseText);
+            }
+        });
+    });
+</script>
+
+{% endblock %}

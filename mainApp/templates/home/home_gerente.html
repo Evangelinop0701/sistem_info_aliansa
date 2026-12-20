@@ -1,0 +1,555 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="container-fluid">
+
+    <div class="page-inner">
+        <div class="row">
+            <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-icon">
+                                <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                            </div>
+                            <div class="col col-stats ms-3 ms-sm-0">
+                                <div class="numbers">
+                                    <p class="card-category">Total Menbros</p>
+                                    <h4 class="card-title">{{total_membru}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-icon">
+                                <div class="icon-big text-center icon-info bubble-shadow-small">
+                                    <i class="fas fa-user-check text-light"></i>
+                                </div>
+                            </div>
+                            <div class="col col-stats ms-3 ms-sm-0">
+                                <div class="numbers">
+                                    <p class="card-category">Total Gerente</p>
+                                    <h4 class="card-title">{{total_gerente}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-icon">
+                                <div class="icon-big text-center icon-success bubble-shadow-small">
+                                    <i class="fa fa-tree text-white"></i>
+                                </div>
+                            </div>
+                            <div class="col col-stats ms-3 ms-sm-0">
+                                <div class="numbers">
+                                    <p class="card-category">Total Atividades</p>
+                                    <h4 class="card-title">{{total_atv}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-icon">
+                                <div class="icon-big text-center icon-secondary bubble-shadow-small">
+                                    <i class="far fa-check-circle text-light"></i>
+                                </div>
+                            </div>
+                            <div class="col col-stats ms-3 ms-sm-0">
+                                <div class="numbers">
+                                    <p class="card-category">Total Progresu Ativadede</p>
+                                    <h4 class="card-title">{{total_atv_progress}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card card-round">
+                    <div class="card-header">
+                        <div class="card-head-row">
+                            <div class="card-title">Total Membru Munisipiu</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="chart-container" style="min-height: 375px">
+                            <canvas id="totalMembro"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-round">
+                    <div class="card-header">
+                        <div class="card-head-row">
+                            <div class="card-title">Total Membru baseia ba Sexu</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="chart-container" style="min-height: 375px">
+                            <canvas id="totalMembroSexuPie"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12" id="periodo">
+                <div class="card card-round">
+                    <div class="card-header">
+                        <div class="card-head-row">
+                            <div class="card-title">Total Atividade Kada Fulan Baseia ba Periodo (
+                                {% if request.GET.year%}
+                                {{request.GET.year}}
+                                {% else %}
+                                {{periodo.periodo}}
+                                {% endif %})</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <div class="page-header">
+                                <ul class="breadcrumbs mb-3 px-3 rounded-2 w-100" style="background-color:gainsboro;">
+                                    <li class="nav-home">
+                                        <a href="{% url 'home' %}">
+                                            <i class="fa fa-home"></i>
+                                        </a>
+                                    </li>
+
+                                    {% for i in periodo_all %}
+
+                                    <li class="separator">
+                                        <i class="fa fa-angle-right"></i>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <a href="{% url 'home' %}?year={{i.periodo}}#periodo">{{i.periodo}}</a>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="min-height: 375px">
+                            <canvas id="total_atividade_line_chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% endblock %}
+
+    {% block script %}
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: '{% url "total_membro_chart" %}',
+                method: 'GET',
+                success: function (data) {
+                    const ctx = document.getElementById('totalMembro').getContext('2d');
+
+                    // Destruir chart antigu se iha (prevene duplikasaun)
+                    if (window.myChart) {
+                        window.myChart.destroy();
+                    }
+
+                    window.myChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                label: 'Total Membro',
+                                data: data.values,
+                                backgroundColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                                borderColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                                borderWidth: 0,
+                                borderRadius: 5,  // Kanto redondus
+                            }]
+                        },
+                        options: {
+                            responsive: true,        // Responsivu
+                            maintainAspectRatio: false, // IMPORTANTE: permite muda altura
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Membro Kada Munisipiu',
+                                    font: {
+                                        size: 16,
+                                        weight: 'bold'
+                                    }
+                                },
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: {
+                                            size: 14
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        font: {
+                                            size: 12
+                                        }
+                                    }
+                                },
+                                x: {
+                                    ticks: {
+                                        font: {
+                                            size: 11
+                                        },
+                                        maxRotation: 45,  // Rotasiona label sira se naran naruk
+                                        autoSkip: true    // Skip label sira se barak
+                                    }
+                                }
+                            },
+                            // Halo chart adapta ho mudansa tamañu ekrân
+                            onResize: function (chart, size) {
+                                // Kódigu opsionál atu halo buat ruma bainhira chart muda
+                                console.log('Chart resize to:', size);
+                            }
+                        }
+                    });
+                },
+                error: function (xhr, status, error) {
+                    alert('Erro baa karga dadus! ' + error);
+                    console.log(xhr.responseText);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: '{% url "total_membro_mane_feto" %}',
+                method: 'GET',
+                success: function (data) {
+                    const ctx = document.getElementById('totalMembroSexuPie').getContext('2d');
+
+                    // Destruir chart antigu se iha (prevene duplikasaun)
+                    if (window.myChartSex) {
+                        window.myChartSex.destroy();
+                    }
+
+                    window.myChartSex = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                label: 'Total Membro',
+                                data: data.values,
+                                backgroundColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                                borderColor: ['#0073b7', '#00c0ef', '#00a65a', '#f39c12', '#f56954', '#605ca8', '#d81b60', '#ff9800', '#4caf50', '#2196f3'],
+                                borderWidth: 0,
+                                borderRadius: 5,  // Kanto redondus
+                            }]
+                        },
+                        options: {
+                            responsive: true,        // Responsivu
+                            maintainAspectRatio: false, // IMPORTANTE: permite muda altura
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Total Membro',
+                                    font: {
+                                        size: 16,
+                                        weight: 'bold'
+                                    }
+                                },
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: {
+                                            size: 14
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        font: {
+                                            size: 12
+                                        }
+                                    }
+                                },
+                                x: {
+                                    ticks: {
+                                        font: {
+                                            size: 11
+                                        },
+                                        maxRotation: 45,  // Rotasiona label sira se naran naruk
+                                        autoSkip: true    // Skip label sira se barak
+                                    }
+                                }
+                            },
+                            // Halo chart adapta ho mudansa tamañu ekrân
+                            onResize: function (chart, size) {
+                                // Kódigu opsionál atu halo buat ruma bainhira chart muda
+                                console.log('Chart resize to:', size);
+                            }
+                        }
+                    });
+                },
+                error: function (xhr, status, error) {
+                    alert('Erro baa karga dadus! ' + error);
+                    console.log(xhr.responseText);
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: '{% url "total_atividade_kata_fulan_base_periodo" %}{% if request.GET.year %}?year={{request.GET.year}}{% endif %}',
+                method: 'GET',
+                success: function (data) {
+                    const ctx = document.getElementById('total_atividade_line_chart').getContext('2d');
+
+                    // Destruir chart antigu se iha
+                    if (window.lineChart) {
+                        window.lineChart.destroy();
+                    }
+
+                    // ====== 1. KRIA GRADIENTE BA BACKGROUND ======
+                    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                    gradient.addColorStop(0, 'rgba(0, 115, 183, 0.3)');
+                    gradient.addColorStop(0.5, 'rgba(0, 192, 239, 0.15)');
+                    gradient.addColorStop(1, 'rgba(0, 115, 183, 0.02)');
+
+                    // ====== 2. KRIA GRADIENTE BA POINT (BULET) ======
+                    const pointGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+                    pointGradient.addColorStop(0, '#0073b7');
+                    pointGradient.addColorStop(0.5, '#00c0ef');
+                    pointGradient.addColorStop(1, '#ffffff');
+
+                    // ====== 3. PALETA KOLOR FURAK ======
+                    const colors = [
+                        { bg: 'rgba(0, 115, 183, 0.2)', border: '#0073b7', point: '#0073b7' },
+                        { bg: 'rgba(0, 192, 239, 0.2)', border: '#00c0ef', point: '#00c0ef' },
+                        { bg: 'rgba(0, 166, 90, 0.2)', border: '#00a65a', point: '#00a65a' },
+                        { bg: 'rgba(243, 156, 18, 0.2)', border: '#f39c12', point: '#f39c12' },
+                        { bg: 'rgba(245, 105, 84, 0.2)', border: '#f56954', point: '#f56954' },
+                        { bg: 'rgba(96, 92, 168, 0.2)', border: '#605ca8', point: '#605ca8' },
+                        { bg: 'rgba(216, 27, 96, 0.2)', border: '#d81b60', point: '#d81b60' },
+                        { bg: 'rgba(255, 152, 0, 0.2)', border: '#ff9800', point: '#ff9800' },
+                        { bg: 'rgba(76, 175, 80, 0.2)', border: '#4caf50', point: '#4caf50' },
+                        { bg: 'rgba(33, 150, 243, 0.2)', border: '#2196f3', point: '#2196f3' },
+                    ];
+
+                    window.lineChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                label: 'Total Atividade {% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %}',
+                                data: data.values,
+
+                                // ====== BACKGROUND HO GRADIENTE ======
+                                backgroundColor: gradient,
+
+                                // ====== LINE HO GRADIENTE ======
+                                borderColor: '#0073b7',
+                                borderWidth: 3,
+                                tension: 0.4,  // Linha suave
+
+                                // ====== POINT (BULET) SIRA ======
+                                pointBackgroundColor: colors.map(c => c.point),
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 3,
+                                pointRadius: 6,
+                                pointHoverRadius: 10,
+                                pointHoverBackgroundColor: '#ffffff',
+                                pointHoverBorderColor: '#0073b7',
+                                pointHoverBorderWidth: 4,
+
+                                // ====== FILL AREA ======
+                                fill: true,
+
+                                // ====== ANIMASAUN ======
+                                animation: {
+                                    duration: 2000,
+                                    easing: 'easeInOutQuart'
+                                }
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            // ====== ANIMASAUN GLOBAL ======
+                            animation: {
+                                duration: 2000,
+                                easing: 'easeInOutQuart'
+                            },
+
+                            plugins: {
+                                // ====== TITLE ======
+                                title: {
+                                    display: true,
+                                    text: '📊 Total Atividade Kada Fulan ({% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %})',
+                                    font: {
+                                        size: 20,
+                                        weight: 'bold',
+                                        family: 'Arial, sans-serif'
+                                    },
+                                    color: '#2c3e50',
+                                    padding: {
+                                        top: 10,
+                                        bottom: 20
+                                    }
+                                },
+
+                                // ====== LEGEND ======
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: {
+                                            size: 14,
+                                            weight: 'bold'
+                                        },
+                                        color: '#34495e',
+                                        padding: 20,
+                                        usePointStyle: true,
+                                        pointStyle: 'circle'
+                                    }
+                                },
+
+                                // ====== TOOLTIP ======
+                                tooltip: {
+                                    backgroundColor: 'rgba(44, 62, 80, 0.9)',
+                                    titleFont: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    bodyFont: {
+                                        size: 13
+                                    },
+                                    padding: 12,
+                                    cornerRadius: 8,
+                                    displayColors: true,
+                                    borderColor: '#0073b7',
+                                    borderWidth: 2,
+                                    callbacks: {
+                                        label: function (context) {
+                                            let label = context.dataset.label || '';
+                                            let value = context.parsed.y;
+                                            return label + ': ' + value.toLocaleString() + ' Atividades';
+                                        }
+                                    }
+                                }
+                            },
+
+                            // ====== SCALES ======
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: 'rgba(0, 0, 0, 0.05)',
+                                        drawBorder: true,
+                                        borderColor: 'rgba(0, 0, 0, 0.1)',
+                                        borderDash: [5, 5],
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Total Atividades',
+                                        font: {
+                                            size: 14,
+                                            weight: 'bold'
+                                        },
+                                        color: '#2c3e50'
+                                    },
+                                    ticks: {
+                                        font: {
+                                            size: 12
+                                        },
+                                        color: '#34495e',
+                                        stepSize: 10,  // Intervalo
+                                        callback: function (value) {
+                                            return value.toLocaleString();
+                                        }
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        display: false
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Periodu & Fulan ({% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %})',
+                                        font: {
+                                            size: 14,
+                                            weight: 'bold'
+                                        },
+                                        color: '#2c3e50'
+                                    },
+                                    ticks: {
+                                        font: {
+                                            size: 11,
+                                            weight: '500'
+                                        },
+                                        color: '#34495e',
+                                        maxRotation: 45,
+                                        autoSkip: true,
+                                        maxTicksLimit: 20
+                                    }
+                                }
+                            },
+
+                            // ====== INTERAKSAUN ======
+                            interaction: {
+                                mode: 'index',
+                                intersect: false
+                            },
+
+                            // ====== EVENTU RESIZE ======
+                            onResize: function (chart, size) {
+                                console.log('Chart resize to:', size);
+                            }
+                        }
+                    });
+                },
+                error: function (xhr, status, error) {
+                    alert('Erro baa karga dadus! ' + error);
+                    console.log(xhr.responseText);
+                }
+            });
+        });
+    </script>
+
+    {% endblock %}

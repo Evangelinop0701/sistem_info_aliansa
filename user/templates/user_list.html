@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+
+    .card-header {
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .table th {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        font-size: 13px;
+    }
+
+    .badge-role {
+        font-size: 11px;
+        padding: 5px 8px;
+        border-radius: 8px;
+    }
+
+    .btn-action {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 8px;
+    }
+
+    .permission-box {
+        max-height: 500px;
+        overflow-y: auto;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 12px;
+        background: #fafafa;
+    }
+
+    .form-check {
+        margin-bottom: 6px;
+    }
+
+    .form-check-label {
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 10px;
+    }
+    .group{
+        font-size: 12px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+    }
+</style>
+
+<main>
+    <div class="container-fluid px-4">
+
+        <h1 class="mt-4">{{ title }}</h1>
+
+        <ol class="breadcrumb mb-3">
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="breadcrumb-item active">{{ title }}</li>
+        </ol>
+
+        <div class="row">
+
+            <!-- ================= USERS ================= -->
+            <div class="col-md-12">
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="section-title">👤 Users & Roles</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="activityTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Roles</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for i in users %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+
+                                        <td>
+                                            <strong>{{ i.first_name }} {{ i.last_name }}</strong>
+                                        </td>
+
+                                        <td class="text-muted">
+                                            {{ i.username }}
+                                        </td>
+
+                                        <td>
+                                            {% for g in i.groups.all %}
+                                            <span class="badge bg-success badge-role">
+                                                {{ g.name }}
+                                            </span>
+                                            {% empty %}
+                                            <span class="text-muted">No Role</span>
+                                            {% endfor %}
+                                        </td>
+
+                                        <td>
+                                            <div class="d-flex flex-wrap gap-2">
+
+                                                <a href="{% url 'reset_password' i.id %}"
+                                                    class="btn btn-outline-primary btn-action">
+                                                    🔄 Reset
+                                                </a>
+
+                                                <form method="POST" action="{% url 'assign_role' i.id %}"
+                                                    class="d-flex gap-1">
+                                                    {% csrf_token %}
+
+                                                    <select name="group" class="form-select form-select-sm">
+                                                        {% for g in groups %}
+                                                        <option value="{{ g.id }}">{{ g.name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+
+                                                    <button type="submit" class="btn btn-success btn-action">
+                                                        Assign
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= PERMISSIONS ================= -->
+            <div class="col-md-12">
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <span class="section-title">🔐 Group Permissions</span>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="POST" id="permissionForm" action="{% url 'assign_permission' 0 %}">
+                            {% csrf_token %}
+
+                            <!-- GROUP SELECT -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Select Role</label>
+
+                                <select name="group_id" id="groupSelect" class="form-select form-select-sm">
+                                    {% for g in groups %}
+                                    <option value="{{ g.id }}">{{ g.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- PERMISSIONS -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Permissions</label>
+
+                                <div class="permission-box row">
+
+                                    {% for perm in permissions %}
+                                    <div class="col-md-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input perm-checkbox" type="checkbox"
+                                                name="permissions" value="{{ perm.id }}" id="perm{{ perm.id }}">
+
+                                            <label class="form-check-label" for="perm{{ perm.id }}">
+                                                {{ perm.name }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 btn-sm">
+                                💾 Save Permissions
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- JS -->
+<script>
+    const groupSelect = document.getElementById('groupSelect');
+    const form = document.getElementById('permissionForm');
+
+    const groupPermissions = JSON.parse('{{ group_permissions_json|escapejs }}');
+
+    function updateAction() {
+        const groupId = groupSelect.value;
+
+        form.action = `/user/assign-permission/${groupId}/`;
+
+        document.querySelectorAll('.perm-checkbox').forEach(cb => {
+            cb.checked = false;
+        });
+
+        if (groupPermissions[groupId]) {
+            groupPermissions[groupId].forEach(id => {
+                const el = document.getElementById('perm' + id);
+                if (el) el.checked = true;
+            });
+        }
+    }
+
+    groupSelect.addEventListener('change', updateAction);
+    updateAction();
+</script>
+
+{% endblock %}

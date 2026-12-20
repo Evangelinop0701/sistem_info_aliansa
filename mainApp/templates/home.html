@@ -1,0 +1,19 @@
+{% if request.user.is_superuser %}
+{% include 'home/home_admin.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'kandidatu' %}
+{% include 'home/home_kandidatu.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'gerente' %}
+{% include 'home/home_gerente.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'manager' %}
+{% include 'home/home_logistica.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'staff' %}
+{% include 'home/home_staff.html' %}
+{% endif %}

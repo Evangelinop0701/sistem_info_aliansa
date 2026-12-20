@@ -1,0 +1,60 @@
+{% extends 'front_end/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container-fluid">
+
+
+    <!-- LISTA MEMBRU -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header"
+                    style="background: linear-gradient(135deg, #E83E8C 0%, #F06292 100%); padding: 15px 20px;">
+                    <h5 class="mb-0 text-white">
+                        <i class="fas fa-list"></i> {{title}}
+                    </h5>
+                </div>
+                <div class="card-body" style="padding: 25px;">
+
+                    <!-- Tabela Membru -->
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered" style="font-size: 0.95rem;"
+                            id="basic-datatables">
+                            <thead style="background: linear-gradient(135deg, #6C3CE1 0%, #E83E8C 100%); color: white;">
+                                <tr>
+                                    <th>#</th>
+                                    <th><i class="fas fa-tasks"></i> Naran Atividade</th>
+                                    <th><i class="fas fa-tasks"></i> Naran Programa</th>
+                                    <th><i class="fas fa-user"></i> Gerente</th>
+                                    <th><i class="fas fa-calendar"></i> Data</th>
+                                    <th><i class="fas fa-user"></i> Fasilitador</th>
+                                    <th><i class="fas fa-venus-mars"></i> Periodo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Membru 1 -->
+                                {% for i in data %}
+                                <tr>
+                                    <td><strong>{{forloop.counter}}</strong></td>
+                                    <td>{{i.naran_atividade}}</td>
+                                    <td>{{i.programa.name}}</td>
+                                    <td>{{i.programa.gerente.name}}</td>
+                                    <td>{{i.data_atividade}}</td>
+                                    <td>{{i.fasilitador.kandidatu_id.name}}</td>
+                                    <td>{{i.periodo.periodo}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERFIL MEMBRU DESTAKU -->
+
+</div>
+{% endblock %}

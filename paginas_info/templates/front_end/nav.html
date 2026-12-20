@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-lg navbar-girls-alliance">
+    <div class="container">
+        <!-- Brand/Logo -->
+        <a class="navbar-brand mx-3" href="{% url 'firs_page' %}">
+            <i class="fas fa-female"></i>
+            <i class="fas fa-child"></i>
+            <span class="ms-2">Aliansa Labarik Feto</span>
+        </a>
+
+        <!-- Toggle Button for Mobile -->
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Items -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto">
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'firs_page' %}">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+
+                <!-- About -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about_us' %}">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'page_programa' %}">
+                        <i class="fas fa-tasks-alt"></i> Programa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'page_atividade' %}">
+                        <i class="fas fa-tasks-alt"></i> Atividades
+                    </a>
+                </li>
+                {% if apk_global.isa_active %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'apk_page' %}">
+                        <i class="fas fa-tasks-alt"></i> Aplikasaun
+                    </a>
+                </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'membros' %}">
+                        <i class="fas fa-user-friends"></i> Membros
+                    </a>
+                </li>
+                {% if apk_global.isa_active %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'register' %}">
+                        <i class="fas fa-user-plus"></i> Register
+                    </a>
+                </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">
+                        <i class="fas fa-sign-in"></i> Login
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

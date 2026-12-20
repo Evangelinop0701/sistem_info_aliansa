@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="page-header">
+ <h3 class="fw-bold mb-3">
+  <i class="fas fa-info-circle me-2 text-primary"></i>{{ title }}
+ </h3>
+ <ul class="breadcrumbs mb-3">
+  <li class="nav-home">
+   <a href="#">
+    <i class="fa fa-home"></i>
+   </a>
+  </li>
+  <li class="separator">
+   <i class="fa fa-angle-right"></i>
+  </li>
+  <li class="nav-item">
+   <a href="{% url 'detallu_apk' data.hashed %}">Detallu Aplikasaun</a>
+  </li>
+ </ul>
+</div>
+
+<div class="row">
+ <div class="col-md-12">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <!-- Header -->
+   <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 20px;">
+    <h4 class="card-title text-white mb-0">
+     <i class="fas fa-file-alt me-2"></i> {{ title }}
+    </h4>
+   </div>
+
+   <div class="card-body">
+    <!-- Informasaun Aplikasaun -->
+    <div class="row g-3 mb-4">
+     <div class="col-md-12">
+      <div class="card border-0 shadow-sm" style="background: #f8f9fa; border-radius: 10px;">
+       <div class="card-body">
+        <div class="row g-3">
+         <div class="col-md-4">
+          <div class="d-flex align-items-center">
+           <i class="fas fa-cube text-primary me-3" style="font-size: 1.5rem;"></i>
+           <div>
+            <small class="text-muted d-block">Aplikasaun</small>
+            <strong>{{ data.aplikasaun.name }}</strong>
+           </div>
+          </div>
+         </div>
+         <div class="col-md-4">
+          <div class="d-flex align-items-center">
+           <i class="fas fa-user text-success me-3" style="font-size: 1.5rem;"></i>
+           <div>
+            <small class="text-muted d-block">Kandidatu</small>
+            <strong>{{ data.kandidatu.name }}</strong>
+           </div>
+          </div>
+         </div>
+         <div class="col-md-4">
+          <div class="d-flex align-items-center">
+           <i class="fas fa-calendar-alt text-warning me-3" style="font-size: 1.5rem;"></i>
+           <div>
+            <small class="text-muted d-block">Data Aplika</small>
+            <strong>{{ data.data_aplika }}</strong>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <!-- Resposta Perguntas -->
+    <div class="row">
+     <div class="col-md-12">
+      <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+       <!-- Header -->
+       <div class="card-header"
+        style="background: linear-gradient(135deg, #93a6fb 0%, #5784f5 100%); padding: 15px 20px;">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+         <h5 class="mb-0 text-white">
+          <i class="fas fa-question-circle me-2"></i> Resposta Perguntas
+          <span class="badge bg-light text-dark ms-2">{{ pergunta|length }}</span>
+         </h5>
+         <a href="{% url 'resposta_perguntas' data.hashed %}" class="btn btn-sm btn-light text-primary mt-2 mt-sm-0">
+          <i class="fas fa-plus-circle me-1"></i> Adicionar Pergunta
+         </a>
+        </div>
+       </div>
+
+       <!-- Body -->
+       <div class="card-body">
+        {% for i in pergunta %}
+        <div class="border-bottom mb-3 pb-3">
+         <div class="d-flex justify-content-between align-items-start flex-wrap">
+          <div class="flex-grow-1 me-3">
+           <!-- Pergunta -->
+           <h6 class="fw-bold">
+            <span class="badge bg-primary me-2">{{ forloop.counter }}</span>
+            {{ i.pergunta.perguntas }}
+           </h6>
+
+           <!-- Resposta -->
+           <div class="ms-4">
+            <p class="mb-1">
+             <span class="badge bg-secondary">Resposta</span>
+             <span class="text-muted ms-2">{{ i.resposta|default:"La iha resposta" }}</span>
+            </p>
+           </div>
+
+           <!-- Correcaun (se iha) -->
+           {% if i.resposta_korrige %}
+           <div class="ms-4">
+            <p class="mb-1">
+             <span class="badge bg-success">Korreksaun</span>
+             <span class="text-success ms-2">{{ i.resposta_korrige }}</span>
+            </p>
+           </div>
+           {% endif %}
+
+           <!-- Sugestaun (se iha) -->
+           {% if i.sugestaun %}
+           <div class="ms-4">
+            <p class="mb-1">
+             <span class="badge bg-warning text-dark">Sugestaun</span>
+             <span class="text-muted ms-2">{{ i.sugestaun }}</span>
+            </p>
+           </div>
+           {% endif %}
+
+           <!-- Feedback (se iha) -->
+           {% if i.feedback %}
+           <div class="ms-4">
+            <p class="mb-1">
+             <span class="badge bg-info">Feedback</span>
+             <span class="text-muted ms-2">{{ i.feedback }}</span>
+            </p>
+           </div>
+           {% endif %}
+          </div>
+
+          <!-- Score no Aksaun -->
+          <div class="text-end" style="min-width: 120px;">
+           <div class="mb-2">
+            <span class="badge bg-info fs-6">Score: {{ i.score|default:"0" }}</span>
+           </div>
+           <div class="btn-group btn-group-sm" role="group">
+            <a href="{% url 'edit_resposta_pergunta' i.hashed %}" class="btn btn-outline-primary" title="Editar">
+             <i class="fas fa-edit"></i>
+            </a>
+            <a href="{% url 'delete_resposta_pergunta' i.hashed %}" class="btn btn-outline-danger" title="Hamos"
+             onclick="return confirm('Tebes ita hakarak hamos resposta ida ne\'e?')">
+             <i class="fas fa-trash"></i>
+            </a>
+           </div>
+          </div>
+         </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-4">
+         <i class="fas fa-inbox fa-3x text-muted"></i>
+         <p class="text-muted mt-2">La iha resposta pergunta</p>
+         <a href="{% url 'resposta_perguntas' data.hashed %}" class="btn btn-primary btn-sm mt-2">
+          <i class="fas fa-plus-circle"></i> Adicionar Pergunta
+         </a>
+        </div>
+        {% endfor %}
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}

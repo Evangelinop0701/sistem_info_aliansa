@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Excel Import</h3>
+            <p class="text-muted mb-0">
+                Select and read Excel files from your computer.
+            </p>
+        </div>
+    </div>
+
+    <!-- Select Excel File -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Select Excel File</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-3">
+
+                <div class="col-md-9">
+                    <label class="form-label fw-semibold">
+                        Excel File
+                    </label>
+
+                    <select name="file" class="form-select" required>
+                        <option value="">-- Select Excel File --</option>
+
+                        {% for file in excel_files %}
+                        <option value="{{ file.name }}" {% if filename==file.name %}selected{% endif %}>
+                            {{ file.name }}
+                        </option>
+                        {% empty %}
+                        <option disabled>
+                            No Excel files found
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-file-excel me-2"></i>
+                        Read Excel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Excel Data -->
+    {% if excel_data %}
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3 d-flex justify-content-between">
+            <div>
+                <h5 class="mb-1">Excel Data</h5>
+                <small class="text-muted">
+                    File: {{ filename }}
+                </small>
+            </div>
+
+            <span class="badge bg-success">
+                {{ excel_data.sheet_name }}
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-sm align-middle">
+
+                    <tbody>
+                        {% for row in excel_data.rows %}
+                        <tr>
+                            {% for cell in row %}
+                            <td>
+                                {{ cell|default_if_none:"" }}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

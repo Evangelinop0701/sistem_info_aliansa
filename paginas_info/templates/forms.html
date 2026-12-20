@@ -1,0 +1,49 @@
+{% extends 'front_end/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Karta Prinsipal -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-file-alt me-2"></i>{{ title }}
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Botao Aplikasaun -->
+                    <div class="row mt-4 m-4" id="formulario">
+                        <div class="card" style="border: 1px solid rgb(202, 202, 233);">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    Registu ita boot nia identidade hodi Aplika ba Aplikasaun Refere!
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <form action="" method="POST" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    {% crispy form %}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer bg-light text-muted text-center">
+                    <small>
+                        <i class="fas fa-clock me-1"></i>
+
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

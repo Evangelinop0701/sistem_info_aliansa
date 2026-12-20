@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="page-header">
+ <h3 class="fw-bold mb-3">{{ title }}</h3>
+ <ul class="breadcrumbs mb-3">
+  <li class="nav-home">
+   <a href="#">
+    <i class="fa fa-home"></i>
+   </a>
+  </li>
+  <li class="separator">
+   <i class="fa fa-angle-right"></i>
+  </li>
+  <li class="nav-item">
+   <a href="">Verifikasaun Aplikante</a>
+  </li>
+ </ul>
+</div>
+
+<!-- INFORMASAUN KANDIDATU -->
+<div class="row mb-4">
+ <div class="col-md-12">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 20px;">
+    <h5 class="mb-0 text-white">
+     <i class="fas fa-user"></i> Dadus Kandidatu
+    </h5>
+   </div>
+   <div class="card-body">
+    <div class="row">
+     <div class="col-md-3">
+      <strong>Naran:</strong> {{ obj.naran }}
+     </div>
+     <div class="col-md-3">
+      <strong>Email:</strong> {{ obj.email }}
+     </div>
+     <div class="col-md-3">
+      <strong>Telefone:</strong> {{ obj.telefone }}
+     </div>
+     <div class="col-md-3">
+      <strong>Status:</strong>
+      {% if obj.is_intrevista %}
+      <span class="badge bg-success">✅ Entrevista</span>
+      {% else %}
+      <span class="badge bg-warning">⏳ Avaliasaun</span>
+      {% endif %}
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- SCORE NO STATISTIKA -->
+<div class="row mb-4">
+ <!-- Score Dokumentu -->
+ <div class="col-md-6">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <div class="card-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 15px 20px;">
+    <h5 class="mb-0 text-white">
+     <i class="fas fa-file-pdf"></i> Verifikasaun Dokumentos (25%)
+    </h5>
+   </div>
+   <div class="card-body" style="padding: 20px;">
+    {% for i in doc %}
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+     <div>
+      <span class="badge bg-danger"><i class="fa fa-file-pdf"></i></span>
+      <strong>{{ i.document.name }}</strong>
+      <small class="text-muted ms-2">
+       <a href="{{ i.dokumen_file.url }}" target="_blank">{{ i.dokumen_file|slice:"20" }}</a>
+      </small>
+     </div>
+     <div>
+      <!-- ✅ MANTEIN LINK VERIFIKASAUN DOKUMENTUS -->
+      {% if i.is_active %}
+      <span class="badge bg-success">✅ Verifikadu</span>
+      <span class="badge bg-info">Score: {{ i.score }}</span>
+      <span class="badge bg-danger">
+       <a href="{% url 'verifikasaun_dokumentos_kansela' i.hashed %}" class="text-white">
+        Kansela
+       </a>
+      </span>
+      {% else %}
+      <span class="badge bg-warning">⏳ Pending</span>
+      <span class="badge bg-primary">
+       <a href="{% url 'verifikasaun_dokumentos_ativo' i.hashed %}" class="text-white">
+        Verifika
+       </a>
+      </span>
+      {% endif %}
+     </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-3">
+     <p class="text-muted">La iha dokumentu</p>
+    </div>
+    {% endfor %}
+
+    <!-- Total Score Dokumentu -->
+    <div class="mt-3 p-3 bg-light rounded">
+     <div class="d-flex justify-content-between">
+      <strong>Total Score Dokumentu:</strong>
+      <span>{{ score_document }} / {{ total_score_doc }}</span>
+     </div>
+     <div class="d-flex justify-content-between">
+      <strong>Persentajen (25%):</strong>
+      <span>{{ total_persen_dock|floatformat:2 }}%</span>
+     </div>
+     <div class="progress mt-2" style="height: 10px;">
+      <div class="progress-bar bg-primary" style="width: {{ total_persen_dock }}%;"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Score Perguntas -->
+ <div class="col-md-6">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 15px 20px;">
+    <h5 class="mb-0 text-white">
+     <i class="fas fa-question-circle"></i> Koresaun Perguntas (75%)
+    </h5>
+   </div>
+   <div class="card-body" style="padding: 20px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+     <span class="badge bg-info">Total Score: {{ score_pergunta }} / {{ total_score_pergunta }}</span>
+     <span class="badge bg-warning">Persentajen: {{ total_persen_pergunta|floatformat:2 }}%</span>
+    </div>
+
+    <div class="progress mb-3" style="height: 10px;">
+     <div class="progress-bar bg-danger" style="width: {{ total_persen_pergunta }}%;"></div>
+    </div>
+
+    <a href="{% url 'coresaun_ho_ai_all' obj.hashed %}" class="btn btn-primary btn-sm w-100 mb-3">
+     <i class="fas fa-robot"></i> Koresaun ho AI ba Pergunta Hotu
+    </a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- SCORE FINAL -->
+<div class="row mb-4">
+ <div class="col-md-12">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <div class="card-header" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 15px 20px;">
+    <h5 class="mb-0 text-white">
+     <i class="fas fa-trophy"></i> Resultadu Final
+    </h5>
+   </div>
+   <div class="card-body text-center py-4">
+    <div class="row">
+     <div class="col-md-4">
+      <h6>Score Dokumentu (25%)</h6>
+      <h3 class="text-primary">{{ total_persen_dock|floatformat:2 }}%</h3>
+     </div>
+     <div class="col-md-4">
+      <h6>Score Resposta (75%)</h6>
+      <h3 class="text-danger">{{ total_persen_pergunta|floatformat:2 }}%</h3>
+     </div>
+     <div class="col-md-4">
+      <h6>Score Final</h6>
+      <h2 class="{% if total_score >= 75 %}text-success{% else %}text-danger{% endif %}">
+       <strong>{{ total_score|floatformat:2 }}%</strong>
+      </h2>
+      <h4>
+       {% if total_score >= 75 %}
+       <span class="badge bg-success" style="font-size: 1.2rem;">
+        <i class="fas fa-check-circle"></i> LIU - Passing Grade 75%
+       </span>
+       {% else %}
+       <span class="badge bg-danger" style="font-size: 1.2rem;">
+        <i class="fas fa-times-circle"></i> LA LIU - Passing Grade 75%
+       </span>
+       {% endif %}
+      </h4>
+      <div class="progress mt-3" style="height: 15px;">
+       <div class="progress-bar {% if total_score >= 75 %}bg-success{% else %}bg-danger{% endif %}"
+        style="width: {{ total_score }}%;">
+        {{ total_score|floatformat:2 }}%
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- PERGUNTA NO RESPOSTA -->
+<div class="row mt-4">
+ <div class="col-12">
+  <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+   <div class="card-header" style="background: linear-gradient(135deg, #93a6fb 0%, #5784f5 100%); padding: 15px 20px;">
+    <div class="d-flex justify-content-between align-items-center">
+     <h5 class="mb-0 text-white">
+      <i class="fas fa-chart-line"></i> Detallu Resposta Perguntas
+     </h5>
+     <span>
+      <a href="{% url 'coresaun_ho_ai_all' obj.hashed %}" class="btn btn-sm btn-light text-primary">
+       <i class="fas fa-robot"></i> Koresaun ho AI
+      </a>
+     </span>
+    </div>
+   </div>
+   <div class="card-body">
+    {% for i in pergunta %}
+    <div class="border-bottom mb-3 pb-3">
+     <div class="d-flex justify-content-between align-items-start">
+      <div class="flex-grow-1">
+       <h6 class="fw-bold">
+        <span class="badge bg-primary me-2">{{ forloop.counter }}</span>
+        {{ i.pergunta.perguntas }}
+       </h6>
+
+       <div class="ms-4">
+        <p class="mb-1">
+         <span class="badge bg-secondary">Resposta</span>
+         <span class="text-muted ms-2">{{ i.resposta|default:"La iha resposta" }}</span>
+        </p>
+
+        {% if i.resposta_korrige %}
+        <p class="mb-1">
+         <span class="badge bg-success">Korreksaun</span>
+         <span class="text-success ms-2">{{ i.resposta_korrige }}</span>
+        </p>
+        {% endif %}
+
+        {% if i.feedback %}
+        <p class="mb-1">
+         <span class="badge bg-info">Feedback</span>
+         <span class="text-muted ms-2">{{ i.feedback }}</span>
+        </p>
+        {% endif %}
+
+        {% if i.sugestaun %}
+        <p class="mb-1">
+         <span class="badge bg-warning">Sugestaun</span>
+         <span class="text-muted ms-2">{{ i.sugestaun }}</span>
+        </p>
+        {% endif %}
+       </div>
+      </div>
+      <div class="text-end ms-3" style="min-width: 120px;">
+       <div class="mb-2">
+        <span class="badge bg-info fs-6">Score: {{ i.score|default:"0" }}</span>
+       </div>
+       <a href="{% url 'coresaun_ho_ai' i.hashed %}" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-robot"></i> AI
+       </a>
+      </div>
+     </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-4">
+     <i class="fas fa-inbox fa-3x text-muted"></i>
+     <p class="text-muted mt-2">La iha resposta pergunta</p>
+    </div>
+    {% endfor %}
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+ document.addEventListener('DOMContentLoaded', function () {
+  // Animasaun ba progress bar bainhaha page load
+  const progressBars = document.querySelectorAll('.progress-bar');
+  progressBars.forEach(bar => {
+   const width = bar.style.width;
+   bar.style.width = '0%';
+   setTimeout(() => {
+    bar.style.width = width;
+   }, 100);
+  });
+ });
+</script>
+{% endblock %}

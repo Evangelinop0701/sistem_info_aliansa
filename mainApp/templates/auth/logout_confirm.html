@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>SIEPAJ || {% if title %}{{title}}{% else %} None {% endif %}</title>
+    <!-- <link href="{% static 'assets/datatables/style.min.css' %}" rel="stylesheet" /> -->
+    <link href="{% static 'datatables/dataTables.bootstrap5.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+    <link href="{% static 'search_box/tom-select.min.css' %}" rel="stylesheet" />
+    <!-- <link href="{% static 'css/local.css' %}" rel="stylesheet" /> -->
+    <!-- <link href="{% static 'css/local.css' %}" rel="stylesheet" /> -->
+    <script src="{% static 'icon/all.js' %}" crossorigin="anonymous"></script>
+
+    <!-- <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script> -->
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .logout-success-card {
+            margin-top: 60px;
+            padding: 30px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-success-card h4 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .logout-success-card p {
+            font-size: 18px;
+        }
+
+        .btn-success {
+            font-size: 18px;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            background-color: #28a745;
+            border: none;
+        }
+
+        .btn-danger {
+            font-size: 18px;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            background-color: #dc3545;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+    <style>
+        .logout-card {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logout-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .logout-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #0f172a;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logout-text {
+            color: #4b5563;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logout-card form {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logout-card .btn-success {
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .logout-card .btn-outline-secondary {
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        /* Small screens */
+        @media (max-width: 576px) {
+            .logout-card {
+                padding: 1.5rem 1.25rem !important;
+            }
+
+            .logout-title {
+                font-size: 1.1rem;
+            }
+
+            .logout-card .btn {
+                width: 100%;
+            }
+
+            .logout-card .d-flex.gap-2 {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="sb-nav-fixed">
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="logout-card text-center p-4">
+                    <form action="{% url 'logout-user' %}" method="post">
+                        {% csrf_token %}
+                        <h4 class="logout-title mb-3">Ita hakarak logout husi sistema?</h4>
+                        <p class="logout-text mb-1">Se lae, klik <strong>"Kansela"</strong> atu kontinua ho ita nia
+                            sesaun.</p>
+                        <p class="logout-text mb-4">Se ita klik <strong>"Ok"</strong>, ita sei sai husi sistema.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="submit" class="btn btn-success px-4">Ok</button>
+                            <button type="button" class="btn btn-danger px-4" onclick="window.history.back()">
+                                Kansela
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'css/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+    <script src="{% static 'icon/icon/all.js' %}"></script>
+    <script src="{% static 'jquery/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'datatables/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'datatables/dataTables.bootstrap5.min.js' %}"></script>
+    <script src="{% static 'graficu/chart.js' %}"></script>
+    <script src="{% static 'alert/sweetalert2.all.js' %}"></script>
+    <script src="{% static 'alert/myscrypt.js' %}"></script>
+    <script src="{% static 'search_box/tom-select.complete.min.js' %}"></script>
+
+</body>
+
+</html>

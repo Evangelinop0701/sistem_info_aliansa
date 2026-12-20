@@ -1,0 +1,85 @@
+{% extends 'front_end/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container-fluid">
+
+
+    <!-- LISTA MEMBRU -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header"
+                    style="background: linear-gradient(135deg, #E83E8C 0%, #F06292 100%); padding: 15px 20px;">
+                    <h5 class="mb-0 text-white">
+                        <i class="fas fa-list"></i> {{title}}
+                    </h5>
+                </div>
+                <div class="card-body" style="padding: 25px;">
+
+                    <!-- Tabela Membru -->
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered" style="font-size: 0.95rem;"
+                            id="basic-datatables">
+                            <thead style="background: linear-gradient(135deg, #6C3CE1 0%, #E83E8C 100%); color: white;">
+                                <tr>
+                                    <th>#</th>
+                                    <th><i class="fas fa-tasks"></i> Naran Programa</th>
+                                    <th><i class="fas fa-user"></i> Gerente</th>
+                                    <th><i class="fas fa-venus-mars"></i> Deskrisaun</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Membru 1 -->
+                                {% for i in data %}
+                                <tr>
+                                    <td><strong>{{forloop.counter}}</strong></td>
+                                    <td>{{i.name}}</td>
+                                    <td>{{i.gerente.name}}</td>
+                                    <td>{{i.deskrisaun}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERFIL MEMBRU DESTAKU -->
+
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Animasaun hover ba CTA button
+        const btn = document.querySelector('.btn-success');
+        if (btn) {
+            btn.addEventListener('mouseenter', function () {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 10px 30px rgba(40, 167, 69, 0.4)';
+            });
+            btn.addEventListener('mouseleave', function () {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        }
+
+        // Animasaun fade-in ba cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.8s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 * (index + 1));
+        });
+    });
+</script>
+{% endblock %}

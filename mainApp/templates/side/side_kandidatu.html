@@ -1,0 +1,65 @@
+{% load static %}
+<div class="sidebar" data-background-color="dark">
+    <div class="sidebar-logo">
+        <!-- Logo Header -->
+        <div class="logo-header" data-background-color="dark">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.jpg' %}" alt="navbar brand" class="navbar-brand rounded-2" height="30" />
+                <span class="px-2 text-white">SIJDMAL</span>
+            </a>
+            <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                    <i class="mx-2 gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                    <i class="mx-2 gg-menu-left"></i>
+                </button>
+            </div>
+            <button class="topbar-toggler more">
+                <i class="mx-2 gg-more-vertical-alt"></i>
+            </button>
+        </div>
+        <!-- End Logo Header -->
+    </div>
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+        <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'home' %}">
+                        <i class="mx-2 fas fa-home"></i>
+                        <p>Dashboard</p>
+                        <!-- <span class="badge badge-secondary">1</span> -->
+                    </a>
+                </li>
+
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'view_applay_apk' %}">
+                        <i class="mx-2 fa fa-table"></i>
+                        <p>Aplikasaun</p>
+                        <!-- <span class="badge badge-success">4</span> -->
+                    </a>
+                </li>
+                {% if kandidatu.is_completed_modul %}
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'presensa_list' kandidatu.hashed %}">
+                        <i class="mx-2 fa fa-table"></i>
+                        <p>Treinamentu</p>
+                        <span class="badge badge-secondary">{{tota_treinamentu}}</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if kandidatu.is_ofisial_member %}
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'atv_kandidatu' %}">
+                        <i class="mx-2 fa fa-table"></i>
+                        <p>Atividades</p>
+                        <span class="badge badge-success">{{total_atv}}</span>
+                    </a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</div>

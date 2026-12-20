@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{title}}</h3>
+
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'apk_list' %}">Aplikasaun List</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h4 class="card-title">{{title}}</h4>
+            </div>
+            <div class="card-body">
+                <div class="py-2">
+                    <a href="{% url 'add_apk' %}" class=" btn btn-sm btn-black"><i class="fa fa-plus"></i>
+                        Add dadus</a>
+                </div>
+                <div class="table-responsive">
+                    <table id="basic-datatables" class="display table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th class="py-1" width="5%">No</th>
+                                <th class="py-1">Naran</th>
+                                <th class="py-1">Data Loke</th>
+                                <th class="py-1">Data Taka</th>
+                                <th class="py-1">Estado</th>
+                                <th class="py-1" width="5%">#</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td class="py-1">{{forloop.counter}}</td>
+                                <td class="py-1"><a href="">{{i.name}}</a></td>
+                                <td class="py-1">{{i.data_loke}}</td>
+                                <td class="py-1">{{i.data_taka}}</td>
+                                <td class="py-1">
+                                    {% if i.is_active %}
+                                    <a href="{% url 'ativo_status_apk' i.hashed %}"
+                                        class="btn btn-sm btn-danger rounded-2">Close</a>
+                                    <span class="badge bg-success">( Is Open )</span>
+                                    {% else %}
+                                    <a href="{% url 'ativo_status_apk' i.hashed %}"
+                                        class="btn btn-sm btn-success rounded-2">Open</a>
+                                    <span class="badge bg-danger">( Is Close )</span>
+                                    {% endif %}
+                                </td>
+                                <td class="py-1">
+                                    <div class="d-flex">
+                                        <a href="{% url 'edit_apk' i.hashed %}" class="text-primary mx-3"><i
+                                                class="fa fa-edit"></i></a>
+                                        <a href="{% url 'delete_apk' i.hashed %}" class="text-danger"
+                                            onclick="return confirm('Ita boot hakarak Hamos dadus ida nee!')"><i
+                                                class="fa fa-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

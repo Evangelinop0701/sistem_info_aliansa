@@ -1,0 +1,14 @@
+
+
+@media print {
+
+
+    @page {
+        margin: 0.5cm;
+        }
+
+        body {
+            font: 12pt Georgia, "Times New Roman", Times, serif;
+            line-height: 1.3;
+            }
+ }

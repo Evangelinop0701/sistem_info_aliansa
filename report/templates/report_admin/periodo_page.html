@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{title}}</h3>
+
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'page_relatorio' %}">Pagina Relatorio</a>
+        </li>
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="">{{title}}</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h4 class="card-title">{{title}}</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered" id="basic-datatables">
+                                <thead class="text-center fw-bold">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Deskrisaun Atividade</th>
+                                        <th>Lead By</th>
+                                        <th>Data</th>
+                                        <th>Timestre</th>
+                                        <th>Fulan</th>
+                                        <th>Semana</th>
+                                        <th>Partisipantes</th>
+                                        <th>Munisipiu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in progres_atv %}
+                                    <tr>
+                                        <td>{{forloop.counter}}</td>
+                                        <td>{{i.name}}</td>
+                                        <td>{{i.atividade.fasilitador.kandidatu_id.name}}</td>
+                                        <td>{{i.data}}</td>
+                                        <td class="text-center">{{i.trimestre.name}}</td>
+                                        <td class="text-center">{{i.fulan.name}}</td>
+                                        <td class="text-center">{{i.week.name}}</td>
+                                        <td class="text-center">{{i.partisipante}}</td>
+                                        <td class="text-center">{{i.mun.naran}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '{% url "chart_atv_progres" %}{% if request.GET.year %}?year={{request.GET.year}}{% endif %}',
+            method: 'GET',
+            success: function (data) {
+                const ctx = document.getElementById('total_atividade_line_chart').getContext('2d');
+
+                // Destruir chart antigu se iha
+                if (window.lineChart) {
+                    window.lineChart.destroy();
+                }
+
+                // ====== 1. KRIA GRADIENTE BA BACKGROUND ======
+                const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, 'rgba(0, 115, 183, 0.3)');
+                gradient.addColorStop(0.5, 'rgba(0, 192, 239, 0.15)');
+                gradient.addColorStop(1, 'rgba(0, 115, 183, 0.02)');
+
+                // ====== 2. KRIA GRADIENTE BA POINT (BULET) ======
+                const pointGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+                pointGradient.addColorStop(0, '#0073b7');
+                pointGradient.addColorStop(0.5, '#00c0ef');
+                pointGradient.addColorStop(1, '#ffffff');
+
+                // ====== 3. PALETA KOLOR FURAK ======
+                const colors = [
+                    { bg: 'rgba(0, 115, 183, 0.2)', border: '#0073b7', point: '#0073b7' },
+                    { bg: 'rgba(0, 192, 239, 0.2)', border: '#00c0ef', point: '#00c0ef' },
+                    { bg: 'rgba(0, 166, 90, 0.2)', border: '#00a65a', point: '#00a65a' },
+                    { bg: 'rgba(243, 156, 18, 0.2)', border: '#f39c12', point: '#f39c12' },
+                    { bg: 'rgba(245, 105, 84, 0.2)', border: '#f56954', point: '#f56954' },
+                    { bg: 'rgba(96, 92, 168, 0.2)', border: '#605ca8', point: '#605ca8' },
+                    { bg: 'rgba(216, 27, 96, 0.2)', border: '#d81b60', point: '#d81b60' },
+                    { bg: 'rgba(255, 152, 0, 0.2)', border: '#ff9800', point: '#ff9800' },
+                    { bg: 'rgba(76, 175, 80, 0.2)', border: '#4caf50', point: '#4caf50' },
+                    { bg: 'rgba(33, 150, 243, 0.2)', border: '#2196f3', point: '#2196f3' },
+                ];
+
+                window.lineChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Total Atividade {% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %}',
+                            data: data.values,
+
+                            // ====== BACKGROUND HO GRADIENTE ======
+                            backgroundColor: gradient,
+
+                            // ====== LINE HO GRADIENTE ======
+                            borderColor: '#0073b7',
+                            borderWidth: 3,
+                            tension: 0.4,  // Linha suave
+
+                            // ====== POINT (BULET) SIRA ======
+                            pointBackgroundColor: colors.map(c => c.point),
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: '#ffffff',
+                            pointHoverBorderColor: '#0073b7',
+                            pointHoverBorderWidth: 4,
+
+                            // ====== FILL AREA ======
+                            fill: true,
+
+                            // ====== ANIMASAUN ======
+                            animation: {
+                                duration: 2000,
+                                easing: 'easeInOutQuart'
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        // ====== ANIMASAUN GLOBAL ======
+                        animation: {
+                            duration: 2000,
+                            easing: 'easeInOutQuart'
+                        },
+
+                        plugins: {
+                            // ====== TITLE ======
+                            title: {
+                                display: true,
+                                text: '📊 Total Atividade Kada Fulan ({% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %})',
+                                font: {
+                                    size: 20,
+                                    weight: 'bold',
+                                    family: 'Arial, sans-serif'
+                                },
+                                color: '#2c3e50',
+                                padding: {
+                                    top: 10,
+                                    bottom: 20
+                                }
+                            },
+
+                            // ====== LEGEND ======
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#34495e',
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+
+                            // ====== TOOLTIP ======
+                            tooltip: {
+                                backgroundColor: 'rgba(44, 62, 80, 0.9)',
+                                titleFont: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                bodyFont: {
+                                    size: 13
+                                },
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: true,
+                                borderColor: '#0073b7',
+                                borderWidth: 2,
+                                callbacks: {
+                                    label: function (context) {
+                                        let label = context.dataset.label || '';
+                                        let value = context.parsed.y;
+                                        return label + ': ' + value.toLocaleString() + ' Atividades';
+                                    }
+                                }
+                            }
+                        },
+
+                        // ====== SCALES ======
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)',
+                                    drawBorder: true,
+                                    borderColor: 'rgba(0, 0, 0, 0.1)',
+                                    borderDash: [5, 5],
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Total Atividades',
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#2c3e50'
+                                },
+                                ticks: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#34495e',
+                                    stepSize: 10,  // Intervalo
+                                    callback: function (value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Periodu & Fulan ({% if request.GET.year %}{{request.GET.year}}{% else %}{{periodo.periodo}}{% endif %})',
+                                    font: {
+                                        size: 14,
+                                        weight: 'bold'
+                                    },
+                                    color: '#2c3e50'
+                                },
+                                ticks: {
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    color: '#34495e',
+                                    maxRotation: 45,
+                                    autoSkip: true,
+                                    maxTicksLimit: 20
+                                }
+                            }
+                        },
+
+                        // ====== INTERAKSAUN ======
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+
+                        // ====== EVENTU RESIZE ======
+                        onResize: function (chart, size) {
+                            console.log('Chart resize to:', size);
+                        }
+                    }
+                });
+            },
+            error: function (xhr, status, error) {
+                alert('Erro baa karga dadus! ' + error);
+                console.log(xhr.responseText);
+            }
+        });
+    });
+</script>
+{% endblock %}

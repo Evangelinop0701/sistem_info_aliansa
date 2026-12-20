@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{title}}</h3>
+
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'kandidatu_list' %}">Kandidatu List</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h4 class="card-title">{{title}}</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="basic-datatables" class="display table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th class="py-1" width="5%">No</th>
+                                <th class="py-1">Naran</th>
+                                <th class="py-1">Enderesu</th>
+                                <th class="py-1">Estadu Entrevista</th>
+                                <th class="py-1">Periodo</th>
+                                <th class="py-1">Data Entrevista</th>
+                                <th class="py-1" width="">#</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td class="py-1">{{forloop.counter}}</td>
+                                <td class="py-1"><a
+                                        href="{% url 'detallu_kandidatu' i.kandidatu_id.hashed %}">{{i.kandidatu_id.name}}</a>
+                                </td>
+                                <td class="py-1">{{i.kandidatu_id.adress}}</td>
+                                <td class="py-1">
+                                    {% if i.is_active %}
+                                    <span class="badge bg-success">Entrevistadu</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Sedauk Entrevistadu</span>
+                                    {% endif %}
+
+                                    {% if i.is_selected %}
+                                    <span class="badge bg-success">Selecionadu</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Nao Selecionadu</span>
+                                    {% endif %}
+
+                                </td>
+                                <td class="py-1">{{i.periodo_id.periodo}}</td>
+                                <td class="py-1">{{i.data_entrevista}}</td>
+                                <td class="py-1">
+                                    <div class="d-flex">
+                                        <a href="{% url 'update_data_entrevista' i.hashed %}"
+                                            class="btn btn-sm btn-primary me-3"><i class="fa fa-edit"></i> Update
+                                            Data</a>
+
+                                        <a href="{% url 'fase_entrevista' i.hashed %}"
+                                            class="btn btn-sm btn-secondary"><i class="fa fa-microphone"></i>
+                                            Entrevista</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

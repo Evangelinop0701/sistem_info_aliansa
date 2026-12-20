@@ -1,0 +1,11 @@
+{% if request.user.is_superuser %}
+{% include 'side/side_admin.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'kandidatu' %}
+{% include 'side/side_kandidatu.html' %}
+{% endif %}
+
+{% if request.user.groups.all.0.name == 'gerente' %}
+{% include 'side/side_gerente.html' %}
+{% endif %}

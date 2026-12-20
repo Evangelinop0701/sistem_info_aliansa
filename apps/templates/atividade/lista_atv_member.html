@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{title}}</h3>
+
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'atividade_list' %}">Atividade List</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-lg rounded-2">
+            <div class="card-header rounded-top-2"
+                style="background: linear-gradient(rgb(144, 115, 221), rgb(91, 148, 233));">
+                <h4 class="card-title text-light">Lista Atividade</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th class="py-1">No</th>
+                                <th class="py-1">Programa</th>
+                                <th class="py-1">Atividade</th>
+                                <th class="py-1">Data Atividade</th>
+                                <th class="py-1">Periodo</th>
+                                <th class="py-1">Fasilitador</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td class="py-1">{{forloop.counter}}</td>
+                                <td class="py-1">{{i.programa.name}}</td>
+                                <td class="py-1">{{i.naran_atividade}}</td>
+                                <td class="py-1">{{i.data_atividade|date:"d-M-Y"}}</td>
+                                <td class="py-1">{{i.periodo.periodo}}</td>
+                                <td class="py-1">{{i.fasilitador.kandidatu_id.name}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card shadow-lg">
+            <div class="card-header rounded-top-2  d-flex justify-content-between"
+                style="background: linear-gradient(rgb(31, 121, 169), rgb(136, 184, 255));">
+                <div>
+                    <h4 class="card-title text-light">Progresu Atividade</h4>
+                </div>
+                <div>
+                    <a href="{% url 'add_progres_atv' %}" class="btn btn-sm btn-light"><i class="fa fa-plus-circle"></i>
+                        Add Progres</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="py-1">No</th>
+                                <th class="py-1">Atividade</th>
+                                <th class="py-1">Data</th>
+                                <th class="py-1">Trimestre</th>
+                                <th class="py-1">Fulan</th>
+                                <th class="py-1">Semana(Week)</th>
+                                <th class="py-1">Total Partisipante</th>
+                                <th class="py-1">Localizasaun</th>
+                                <th class="py-1">#</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            {% for i in progres %}
+                            <tr>
+                                <td class="py-1">{{forloop.counter}}</td>
+                                <td class="py-1">{{i.atividade.naran_atividade}} <span
+                                        class="badge bg-warning">{{i.atividade.programa.name}}
+                                        ({{i.atividade.programa.gerente.name}})</span>
+                                </td>
+                                <td class="py-1">{{i.data|date:"d-M-Y"}}</td>
+                                <td class="py-1">{{i.trimestre.name}}</td>
+                                <td class="py-1">{{i.fulan.name}}</td>
+                                <td class="py-1">{{i.week.name}}</td>
+                                <td class="py-1">{{i.partisipante}}</td>
+                                <td class="py-1"><span
+                                        class="badge bg-success">{{i.mun.naran}}-{{i.postu.naran}}-{{i.suco.naran}}-{{i.aldeia.naran}}</span>
+                                </td>
+                                <td class="py-1">
+                                    <div class="d-flex">
+                                        <a href="{% url 'edit_progres_atv' i.hashed %}" class="text-primary mx-3"><i
+                                                class="fa fa-edit"></i></a>
+                                        <a href="{% url 'delete_progres_atv' i.hashed %}" class="text-danger"
+                                            onclick="return confirm('Ita boot hakarak Hamos dadus ida nee!')"><i
+                                                class="fa fa-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

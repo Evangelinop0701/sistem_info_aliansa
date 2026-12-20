@@ -1,0 +1,412 @@
+{% extends 'front_end/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid px-3 px-lg-5">
+
+    <!-- =========================
+         HERO / JUMBOTRON
+    ========================== -->
+    <section class="mb-5">
+        <div class="jumbotron jumbotron-fluid p-5 text-center" style="background: linear-gradient(135deg, #6C3CE1 0%, #E83E8C 100%); 
+                    border-radius: 20px; 
+                    box-shadow: 0 10px 40px rgba(108, 60, 225, 0.3);
+                    position: relative; 
+                    overflow: hidden;">
+
+            <!-- Background Pattern -->
+            <div style="position: absolute; top: -50%; right: -10%; opacity: 0.08; font-size: 20rem;">
+                <i class="fas fa-users"></i>
+            </div>
+            <div style="position: absolute; bottom: -30%; left: -10%; opacity: 0.08; font-size: 15rem;">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="position-relative" style="z-index: 1;">
+                <!-- Logo -->
+                <img src="{% static 'img/logo.jpg' %}" alt="Plan International" class="img-fluid mb-3" style="max-height: 100px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); 
+                            background: white; padding: 10px; border-radius: 15px;">
+
+                <!-- Title -->
+                <h3 class="display-6 fw-bold text-white" style="text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    BENVINDO MAI IHA SISTEMA INFORMASAUN <span style="color: #00b894;">Aliansa Labarik Feto</span>
+                </h3>
+
+                <!-- Subtitle -->
+                <p class="lead text-white-50" style="font-size: 1.3rem; font-weight: 300;">
+                    <i class="fas fa-users"></i> Grupu Aliansa Labarik Feto
+                </p>
+
+                <!-- Divider -->
+                <div class="mx-auto my-3" style="width: 150px; height: 3px; 
+                            background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.2)); 
+                            border-radius: 10px;">
+                </div>
+
+                <!-- Description -->
+                <p class="text-white-50" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                    <i class="fas fa-quote-left me-2"></i>
+                    Oportunidade ba labarik no joven feto sira hodi aprende, lidera, desidi no moris buras
+                    <i class="fas fa-quote-right ms-2"></i>
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         INFORMASAUN
+    ========================== -->
+    <section class="mb-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #6C3CE1, #E83E8C);">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    I. INTRODUSAUN
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <p style="font-size: 1.05rem; line-height: 1.8; text-align: justify;">
+                    <strong>Aliansa Labarik Feto</strong> nu'udar grupu ne'ebé estabelese husi
+                    <strong>Plan International Timor-Leste</strong> iha munisípiu Aileu, Ainaro no Díli
+                    hahú iha tinan 2018.
+                </p>
+
+                <p style="font-size: 1.05rem; line-height: 1.8; text-align: justify;">
+                    Ho objetivu atu fornese <span class="text-success fw-bold">oportunidade no espasu</span>
+                    ba labarik no joven feto sira hodi aprende, empodera no ko'alia kona-ba sira-nia direitu
+                    liu husi haburas hanoin ne'ebé krítiku hodi foti solusaun ba problema ne'ebé sira rasik
+                    hasoru liu-liu iha área rural.
+                </p>
+
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-bullhorn"></i>
+                    <strong>Plan International Timor-Leste</strong> ho esforsu hodi halibur labarik feto
+                    no joven feto sira hodi aprende no kontribui ba vizaun Plan International nian katak
+                    <em>"Luta ba mundu ne'ebé justu hodi avansa direitu ba labarik liu-liu igualdade ba
+                        labarik feto"</em>.
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OBJETIVU
+    ========================== -->
+    <section class="mb-4">
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-primary">
+                <i class="fas fa-bullseye"></i>
+                Objetivu Prinsipál
+            </h3>
+            <p class="text-muted">Área prinsipal ne'ebé programa fó atensaun</p>
+            <div class="mx-auto"
+                style="width: 100px; height: 3px; background: linear-gradient(90deg, #6C3CE1, #E83E8C); border-radius: 10px;">
+            </div>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm h-100 text-center hover-card">
+                    <div class="card-body p-4">
+                        <i class="fas fa-graduation-cap text-primary" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 fw-bold">Aprende</h5>
+                        <p class="text-muted small mb-0">Koñesimentu foun</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm h-100 text-center hover-card">
+                    <div class="card-body p-4">
+                        <i class="fas fa-user-tie text-success" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 fw-bold">Lidera</h5>
+                        <p class="text-muted small mb-0">Kapasidade lideransa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm h-100 text-center hover-card">
+                    <div class="card-body p-4">
+                        <i class="fas fa-brain text-warning" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 fw-bold">Desidi</h5>
+                        <p class="text-muted small mb-0">Hanoin krítiku</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm h-100 text-center hover-card">
+                    <div class="card-body p-4">
+                        <i class="fas fa-heart text-danger" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 fw-bold">Moris Buras</h5>
+                        <p class="text-muted small mb-0">Empoderamentu</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         INFORMASAUN APLIKASAUN
+    ========================== -->
+    <section class="mb-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #2d3436, #636e72);">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Informasaun Aplikasaun
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3 col-6">
+                        <div class="border rounded p-3 h-100 text-center bg-light">
+                            <small class="text-muted d-block">Naran Aplikasaun</small>
+                            <h6 class="fw-bold mt-2 mb-0">Aplikasaun Aliansa</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="border rounded p-3 h-100 text-center bg-light">
+                            <small class="text-muted d-block">Data Loke</small>
+                            <h6 class="fw-bold mt-2 mb-0">
+                                {{ apk.data_loke|date:"d/m/Y"|default:"--" }}
+                            </h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="border rounded p-3 h-100 text-center bg-light">
+                            <small class="text-muted d-block">Data Taka</small>
+                            <h6 class="fw-bold mt-2 mb-0">
+                                {{ apk.data_taka|date:"d/m/Y"|default:"--" }}
+                            </h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="border rounded p-3 h-100 text-center bg-light">
+                            <small class="text-muted d-block">Status</small>
+                            {% if apk.is_active %}
+                            <h6 class="text-success fw-bold mt-2 mb-0">
+                                <i class="fas fa-check-circle"></i> Abertu
+                            </h6>
+                            {% else %}
+                            <h6 class="text-danger fw-bold mt-2 mb-0">
+                                <i class="fas fa-times-circle"></i> Taka
+                            </h6>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROSESU APLIKASAUN
+    ========================== -->
+    <section class="mb-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                <h5 class="mb-0">
+                    <i class="fas fa-list-ol me-2"></i>
+                    Prosesu Aplikasaun
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row text-center g-4">
+
+                    <div class="col-md-3 col-6">
+                        <div class="step-circle bg-primary text-white mx-auto"
+                            style="width: 60px; height: 60px; line-height: 60px; border-radius: 50%; font-size: 1.5rem; font-weight: bold;">
+                            1
+                        </div>
+                        <h6 class="mt-3 fw-bold">Lee Informasaun</h6>
+                        <small class="text-muted">Lee kriteria no dokumentu hotu.</small>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="step-circle bg-primary text-white mx-auto"
+                            style="width: 60px; height: 60px; line-height: 60px; border-radius: 50%; font-size: 1.5rem; font-weight: bold;">
+                            2
+                        </div>
+                        <h6 class="mt-3 fw-bold">Prepara</h6>
+                        <small class="text-muted">Prepara dadus no dokumentu.</small>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="step-circle bg-primary text-white mx-auto"
+                            style="width: 60px; height: 60px; line-height: 60px; border-radius: 50%; font-size: 1.5rem; font-weight: bold;">
+                            3
+                        </div>
+                        <h6 class="mt-3 fw-bold">Aplika</h6>
+                        <small class="text-muted">Preense formuláriu online.</small>
+                    </div>
+
+                    <div class="col-md-3 col-6">
+                        <div class="step-circle bg-primary text-white mx-auto"
+                            style="width: 60px; height: 60px; line-height: 60px; border-radius: 50%; font-size: 1.5rem; font-weight: bold;">
+                            4
+                        </div>
+                        <h6 class="mt-3 fw-bold">Envia</h6>
+                        <small class="text-muted">Submete formuláriu.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CTA - CALL TO ACTION
+    ========================== -->
+    <section class="mb-4">
+
+        <div class="card border-0 text-center text-white shadow-lg"
+            style="background: linear-gradient(135deg, #6C3CE1 0%, #E83E8C 100%); border-radius: 20px;">
+
+            <div class="card-body p-5">
+                {% if apk.is_active %}
+                <i class="fas fa-paper-plane" style="font-size: 3rem; opacity: 0.8;"></i>
+
+                <h3 class="fw-bold mt-3">Prontu atu Aplika?</h3>
+
+                <p class="mb-4" style="opacity: 0.9;">
+                    Aproveita oportunidade ida-ne'e no halo ita-nia aplikasaun.
+                </p>
+
+                <a href="{% url 'form_aplika' %}#formulario"
+                    class="btn btn-light btn-lg rounded-pill px-5 fw-bold shadow-lg"
+                    style="color: #6C3CE1; transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 30px rgba(255,255,255,0.3)';"
+                    onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+                    <i class="fas fa-edit"></i>
+                    Aplika
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+
+                <p class="mt-3 small" style="opacity: 0.7;">
+                    <i class="fas fa-clock"></i> Data limite:
+                    <span class="fw-bold">{{ apk.data_taka|date:"d M Y"|default:"--" }}</span>
+                </p>
+                {% else %}
+
+                <span class="display-6 active" style="color: #00cec9;"><i class="fa fa-info-circle"></i> Aplikasaun Taka
+                    ona</span>
+
+                {% endif %}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="border-top pt-4 pb-3 mt-4">
+
+        <div class="text-center text-muted">
+
+            <p class="small mb-1">
+                <i class="fas fa-copyright"></i>
+                2026 Plan International Timor-Leste
+            </p>
+
+            <p class="small mb-0">
+
+                <i class="fas fa-envelope me-1"></i>
+                info@planinternational.tl
+
+                <span class="mx-2">|</span>
+
+                <i class="fas fa-phone me-1"></i>
+                +670 123 4567
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<!-- Extra CSS for hover effects -->
+<style>
+    .hover-card {
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .step-circle {
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6C3CE1, #8B5CF6);
+        box-shadow: 0 4px 15px rgba(108, 60, 225, 0.3);
+    }
+
+    .step-circle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(108, 60, 225, 0.5);
+    }
+
+    .jumbotron .display-4 {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .jumbotron .lead {
+        font-weight: 300;
+        letter-spacing: 0.5px;
+    }
+</style>
+
+{% endblock %}

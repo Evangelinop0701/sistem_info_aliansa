@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="page-header">
+    <h3 class="fw-bold mb-3">{{ title }}</h3>
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="fa fa-home"></i>
+            </a>
+        </li>
+        <li class="separator">
+            <i class="fa fa-angle-right"></i>
+        </li>
+        <li class="nav-item">
+            <a href="">{{ title }}</a>
+        </li>
+    </ul>
+</div>
+
+<div class="row g-4">
+    <!-- Profile Card -->
+    <div class="col-lg-6 col-md-12">
+        <div class="card shadow-lg border-0 h-100" style="border-radius: 15px; overflow: hidden;">
+            <div class="card-header"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 14px 24px;">
+                <div class="d-flex justify-content-between">
+                    <h6 class="mb-0 text-white">
+                        <i class="fas fa-user-circle me-2"></i> Profile
+                    </h6>
+                    <a href="{% url 'edit_kandidatu' data.hashed %}" class="badge bg-light text-black"><i
+                            class="fa fa-edit"></i> Update Profile</a>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        {% if data.photo %}
+                        <img src="{{ data.photo.url }}" alt="Profile Photo" class="img-fluid rounded-circle shadow"
+                            style="max-width: 150px; height: 150px; object-fit: cover; border: 3px solid #764ba2;">
+                        {% else %}
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto"
+                            style="width: 150px; height: 150px; border: 3px solid #764ba2;">
+                            <i class="fas fa-user fa-5x text-secondary"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <div class="list-group list-group-flush">
+                            <!-- Profile Items -->
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-user me-3 text-primary" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Naran:</span>
+                                <span>{{ data.name|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-venus-mars me-3 text-info" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Sexu:</span>
+                                <span>{{ data.sex|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-calendar-alt me-3 text-warning" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Data Moris:</span>
+                                <span>{{ data.dob|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-map-marker-alt me-3 text-danger" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Enderesu:</span>
+                                <span>{{ data.adress|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-envelope me-3 text-secondary" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Email:</span>
+                                <span>{{ data.email|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fab fa-facebook me-3 text-primary" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Facebook:</span>
+                                <span>{{ data.id_facebook|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-ring me-3 text-success" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">Estado Sivil:</span>
+                                <span>{{ data.estadu_civil|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-center px-0 py-2 border-0">
+                                <i class="fas fa-phone me-3 text-success" style="width: 20px;"></i>
+                                <span class="fw-bold me-2">No. Telfone:</span>
+                                <span>{{ data.no_tlf|default:"-" }}</span>
+                            </div>
+                            <div class="list-group-item d-flex align-items-start px-0 py-2 border-0">
+                                <i class="fas fa-map-pin me-3 text-muted" style="width: 20px; margin-top: 4px;"></i>
+                                <div>
+                                    <span class="fw-bold me-2">Originalidade:</span>
+                                    <span>
+                                        {{ data.mun.naran|default:"-" }} -
+                                        {{ data.postu.naran|default:"-" }} -
+                                        {{ data.suco.naran|default:"-" }} -
+                                        {{ data.aldeia.naran|default:"-" }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Card -->
+    <div class="col-lg-6 col-md-12">
+        <div class="card shadow-lg border-0 h-100" style="border-radius: 15px; overflow: hidden;">
+            <div class="card-header"
+                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 14px 24px;">
+                <h6 class="mb-0 text-white">
+                    <i class="fas fa-chart-line me-2"></i> Status Kandidatu
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="list-group list-group-flush">
+                    <!-- Status Items -->
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                        <div>
+                            <i class="fas fa-user-check me-2 text-primary"></i>
+                            <span class="fw-medium">Aplikantes Ativo</span>
+                        </div>
+                        <span
+                            class="badge {% if data.is_active %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-4 py-2 fs-6">
+                            {% if data.is_active %}
+                            <i class="fas fa-check-circle me-1"></i> Ativu
+                            {% else %}
+                            <i class="fas fa-times-circle me-1"></i> La Ativu
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                        <div>
+                            <i class="fas fa-file-alt me-2 text-info"></i>
+                            <span class="fw-medium">Documentos Kompletu</span>
+                        </div>
+                        <span
+                            class="badge {% if data.is_complet_doc %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-4 py-2 fs-6">
+                            {% if data.is_complet_doc %}
+                            <i class="fas fa-check-circle me-1"></i> Kompletu
+                            {% else %}
+                            <i class="fas fa-times-circle me-1"></i> La Kompletu
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                        <div>
+                            <i class="fas fa-handshake me-2 text-warning"></i>
+                            <span class="fw-medium">Entrevista</span>
+                        </div>
+                        <span
+                            class="badge {% if data.is_intrevista %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-4 py-2 fs-6">
+                            {% if data.is_intrevista %}
+                            <i class="fas fa-check-circle me-1"></i> Kompletu
+                            {% else %}
+                            <i class="fas fa-times-circle me-1"></i> La Kompletu
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                        <div>
+                            <i class="fas fa-graduation-cap me-2 text-success"></i>
+                            <span class="fw-medium">Treinamentu Kompletu</span>
+                        </div>
+                        <span
+                            class="badge {% if data.is_completed_modul %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-4 py-2 fs-6">
+                            {% if data.is_completed_modul %}
+                            <i class="fas fa-check-circle me-1"></i> Kompletu
+                            {% else %}
+                            <i class="fas fa-times-circle me-1"></i> La Kompletu
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                        <div>
+                            <i class="fas fa-id-card me-2 text-primary"></i>
+                            <span class="fw-medium">Membro Ofisial</span>
+                        </div>
+                        <span
+                            class="badge {% if data.is_ofisial_member %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-4 py-2 fs-6">
+                            {% if data.is_ofisial_member %}
+                            <i class="fas fa-check-circle me-1"></i> Ofisial
+                            {% else %}
+                            <i class="fas fa-times-circle me-1"></i> La Ofisial
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

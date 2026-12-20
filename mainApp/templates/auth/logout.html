@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>SIEPAJ || {% if title %}{{title}}{% else %} None {% endif %}</title>
+    <!-- <link href="{% static 'assets/datatables/style.min.css' %}" rel="stylesheet" /> -->
+    <link href="{% static 'datatables/dataTables.bootstrap5.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+    <link href="{% static 'search_box/tom-select.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'css/local.css' %}" rel="stylesheet" />
+    <!-- <link href="{% static 'css/local.css' %}" rel="stylesheet" /> -->
+    <script src="{% static 'icon/all.js' %}" crossorigin="anonymous"></script>
+
+    <!-- <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script> -->
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .logout-success-card {
+            margin-top: 60px;
+            padding: 30px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-success-card h4 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .logout-success-card p {
+            font-size: 18px;
+        }
+
+        .btn-success {
+            font-size: 18px;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            background-color: #28a745;
+            border: none;
+        }
+
+        .btn-info {
+            font-size: 18px;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            background-color: #0446f9;
+            border: none;
+            color: #f8f9fa;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body class="sb-nav-fixed">
+    <div id="layoutSidenav">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="logout-success-card text-center">
+                        <h4>Ita boot sai husi sistema ho susesu!</h4>
+                        <p>Favor halo login fali atu asesu sistema.</p>
+                        <p>Obrigado ba ita boot nia kolaborasaun ho sistema.</p>
+                        <a href="{% url 'login' %}" class="btn btn-success">Login Fali</a>
+                        <a href="{% url 'home' %}" class="btn btn-info">Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'css/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+    <script src="{% static 'icon/icon/all.js' %}"></script>
+    <script src="{% static 'jquery/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'datatables/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'datatables/dataTables.bootstrap5.min.js' %}"></script>
+    <script src="{% static 'graficu/chart.js' %}"></script>
+    <script src="{% static 'alert/sweetalert2.all.js' %}"></script>
+    <script src="{% static 'alert/myscrypt.js' %}"></script>
+    <script src="{% static 'search_box/tom-select.complete.min.js' %}"></script>
+
+</body>
+
+</html>

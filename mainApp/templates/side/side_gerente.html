@@ -1,0 +1,197 @@
+{% load static %}
+<div class="sidebar" data-background-color="dark">
+    <div class="sidebar-logo">
+        <!-- Logo Header -->
+        <div class="logo-header" data-background-color="dark">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.jpg' %}" alt="navbar brand" class="navbar-brand rounded-2" height="30" />
+                <span class="px-2 text-white">SIJDMAL</span>
+            </a>
+            <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                    <i class="mx-2 gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                    <i class="mx-2 gg-menu-left"></i>
+                </button>
+            </div>
+            <button class="topbar-toggler more">
+                <i class="mx-2 gg-more-vertical-alt"></i>
+            </button>
+        </div>
+        <!-- End Logo Header -->
+    </div>
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+        <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'home' %}">
+                        <i class="mx-2 fas fa-home"></i>
+                        <p>Dashboard</p>
+                        <!-- <span class="badge badge-secondary">1</span> -->
+                    </a>
+                </li>
+                <!-- <li class="nav-item text-uppercase">
+                    <a href="{% url 'gerente_list' %}">
+                        <i class="mx-2 fas fa-user-friends"></i>
+                        <p>Gerente</p>
+                    </a>
+                </li> -->
+
+
+                <li class="nav-item text-uppercase">
+                    <a data-bs-toggle="collapse" href="#base">
+                        <i class="mx-2 fas fa-layer-group"></i>
+                        <p>Custome Data</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="base">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{% url 'documentos_list' %}">
+                                    <span class="sub-item">Documentos</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'periodo_list' %}">
+                                    <span class="sub-item">Periodo</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'posisaun_list' %}">
+                                    <span class="sub-item">Posisaun</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'treinamentu_list' %}">
+                                    <span class="sub-item">Modul Treinamentu</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+
+
+                <!-- ===== Geataun Programas -->
+                <li class="nav-item text-uppercase">
+                    <a data-bs-toggle="collapse" href="#programa">
+                        <i class="mx-2 fas fa-layer-group"></i>
+                        <p>Gestaun Programa</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="programa">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{% url 'programa_list' %}">
+                                    <span class="sub-item">Programa</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'atividade_list' %}">
+                                    <span class="sub-item">Atividades</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'progres_atv_list' %}">
+                                    <span class="sub-item">Progresu Atividades</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- ===== Geataun Aplikasaun -->
+                <li class="nav-item text-uppercase">
+                    <a data-bs-toggle="collapse" href="#aplikasaun">
+                        <i class="mx-2 fas fa-layer-group"></i>
+                        <p>Gestaun Aplikasaun</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="aplikasaun">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{% url 'kriteria_apk_list' %}">
+                                    <span class="sub-item">Kriteria Aplikasaun</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'perguntas_list' %}">
+                                    <span class="sub-item">Perguntas Aplikasaun</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'apk_list' %}">
+                                    <span class="sub-item">Aplikasaun</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- ===== Geataun Aplikasaun -->
+                <li class="nav-item text-uppercase">
+                    <a data-bs-toggle="collapse" href="#kandidatu">
+                        <i class="mx-2 fas fa-layer-group"></i>
+                        <p>Gestaun Kandidatus</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="kandidatu">
+                        <ul class="nav nav-collapse">
+                            <li>
+                                <a href="{% url 'kandidatu_list' %}">
+                                    <span class="sub-item">Kandidatus</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'apk_list_view' %}">
+                                    <span class="sub-item">Dadus Aplikantes</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'page_kandidatu' %}">
+                                    <span class="sub-item">Verifikasaun Aplikasaun</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'entrevista_list' %}">
+                                    <span class="sub-item">Entrevista</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'page_presensa' %}">
+                                    <span class="sub-item">Treinamento</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'offisial_memeber' %}">
+                                    <span class="sub-item">Membro Offisial</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="nav-item text-uppercase">
+                    <a href="{% url 'page_relatorio' %}">
+                        <i class="mx-2 fa fa-table"></i>
+                        <p>Relatorio</p>
+                        <!-- <span class="badge badge-success">4</span> -->
+                    </a>
+                </li>
+                <!-- <li class="nav-item text-uppercase">
+                    <a href="{% url 'permission_dashboard' %}">
+                        <i class="mx-2 fa fa-user-cog"></i>
+                        <p>Gestaun Utilizador</p>
+                    </a>
+                </li> -->
+            </ul>
+        </div>
+    </div>
+</div>
